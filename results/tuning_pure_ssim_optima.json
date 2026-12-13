@@ -1,0 +1,70 @@
+{
+ "hist_eq": {
+  "params": {},
+  "ssim": 0.43550977052437
+ },
+ "gamma": {
+  "params": {
+   "gamma": 1.0
+  },
+  "ssim": 0.7069725117869723
+ },
+ "gaussian": {
+  "params": {
+   "sigma": 2.0
+  },
+  "ssim": 0.7134664235658954
+ },
+ "median": {
+  "params": {
+   "size": 5
+  },
+  "ssim": 0.7107319081823013
+ },
+ "retinex": {
+  "params": {
+   "sigma": 120
+  },
+  "ssim": 0.669078844231744
+ },
+ "clahe": {
+  "params": {
+   "clip_limit": 1.0,
+   "grid": [
+    12,
+    12
+   ]
+  },
+  "ssim": 0.6772577861670117
+ },
+ "unsharp": {
+  "params": {
+   "sigma": 0.5,
+   "amount": 0.5
+  },
+  "ssim": 0.705768112909239
+ },
+ "wiener": {
+  "params": {
+   "length": 3,
+   "angle": 0.0,
+   "K": 0.05
+  },
+  "ssim": 0.731867603142436
+ },
+ "wiener_adaptive": {
+  "params": {
+   "lengths": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13
+   ],
+   "angle": 0.0,
+   "K": 0.05
+  },
+  "ssim": 0.726911393391532
+ }
+}

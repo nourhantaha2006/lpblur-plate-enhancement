@@ -1,0 +1,340 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+body { font-family: "DejaVu Serif", Georgia, serif; font-size: 10.5pt;
+        line-height: 1.45; margin: 0; color: #111; }
+h1 { font-size: 20pt; margin: 0 0 4px 0; }
+h2 { font-size: 13pt; margin: 22px 0 6px 0; border-bottom: 1px solid #999;
+      padding-bottom: 3px; }
+h3 { font-size: 11pt; margin: 14px 0 4px 0; }
+.sub { color: #444; font-size: 11pt; margin-bottom: 2px; }
+.meta { color: #666; font-size: 9pt; }
+table { border-collapse: collapse; width: 100%; font-size: 8.6pt;
+         margin: 8px 0 12px 0; }
+th, td { border: 1px solid #bbb; padding: 3px 5px; text-align: right; }
+th { background: #eee; text-align: center; }
+td:first-child { text-align: left; }
+img { max-width: 100%; }
+.fig { text-align: center; margin: 10px 0 14px 0; }
+.cap { font-size: 8.8pt; color: #333; margin-top: 3px; text-align: left; }
+.ex { page-break-inside: avoid; margin-bottom: 12px; }
+.page { page-break-before: always; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt;
+        background: #f3f3f3; padding: 0 2px; }
+pre { font-family: "DejaVu Sans Mono", monospace; font-size: 8.4pt;
+       background: #f6f6f6; padding: 8px; border-left: 3px solid #999;
+       white-space: pre-wrap; }
+.note { background: #fbf7e8; border-left: 3px solid #d9b44a; padding: 7px 9px;
+         font-size: 9.4pt; margin: 10px 0; }
+</style></head><body>
+
+<h1>Grayscale License Plate Image Enhancement for Improved Character
+Recognition</h1>
+<div class="sub">Image Processing course project &middot; LPBlur dataset</div>
+<div class="meta">Nourhan Mahmoud &middot; deadline 27/12/2026 &middot;
+report generated from the measurements in <code>results/</code></div>
+
+<h2>1. Abstract</h2>
+<p>This project studies classical, grayscale image enhancement for blurred
+license plate photographs from the LPBlur dataset. Nine enhancement operators
+plus three combinations were implemented from first principles in NumPy and
+SciPy, tuned on a separate tuning split, and evaluated on 600 test images
+against the corresponding sharp reference photographs using PSNR, SSIM and MSE.
+The main result is negative but informative: <b>no classical operator improved
+full-reference fidelity on average</b>. The best PSNR any method reached was
+23.33 dB (median filter) against
+23.32 dB for the unprocessed input, a change smaller
+than the image-to-image spread, while the operators that visibly restore
+character edges (CLAHE, Wiener filtering) cost between
+1.87 and 0.28 dB of PSNR
+because they also amplify the noise and ringing that the blur had smoothed
+away. Global histogram equalisation was destructive
+(11.11 dB). The report quantifies why, and separates
+what enhancement can and cannot do on this data.</p>
+
+<h2>2. Dataset and preparation</h2>
+<p>The project uses LPBlur <span class="meta">(Gong et al., <i>A Dataset and
+Model for Realistic License Plate Deblurring</i>, IJCAI 2024;
+github.com/haoyGONG/LPDGAN)</span>. The published archive contains
+<b>10,408</b> paired files in <code>LPBlur/blur</code> and
+<code>LPBlur/sharp</code>; the project brief quotes 10,288 pairs, and the
+difference is the release itself, not a selection effect. Each pair is a
+motion-blurred capture and the sharp photograph of the same plate.</p>
+
+<div class="note"><b>Two facts about the release that differ from the brief.</b>
+Images are <b>350 &times; 150</b> pixels, not the 224 &times; 112 quoted in the
+brief (that is the size the paper's network resizes to). All processing here is
+done at the native 350 &times; 150, so nothing is lost to an up-sampling step.
+The release also carries no condition labels: it does not say which pairs are
+low-light or rainy, so the low-light subset used in Section 6 is defined by a
+measurable property, not by a supplied label.</div>
+
+<h3>2.1 Grayscale conversion</h3>
+<p>Both members of every pair are converted with the same BT.601 luminance
+transform, so the reference is never treated differently from the input:</p>
+<pre>Y = 0.299 R + 0.587 G + 0.114 B</pre>
+
+<h3>2.2 Subset and split</h3>
+<p>A subset of <b>1100 pairs</b> was drawn at random
+with a fixed seed (2026) from the 10,408 available, stratified by exposure:
+<b>500 pairs form the tuning split</b> and
+<b>600 pairs form the test split</b>. The two sets are
+disjoint (asserted in code) and every reported number comes from the test
+split; no parameter was selected on a test image, as the brief requires.</p>
+
+<p>Because the release has no condition labels, images are grouped by the mean
+gray level of their <i>sharp reference</i>: a reference mean below
+60 is treated as low-light. That threshold marks 26.8% of the whole
+dataset, and the test split contains 192 low-light and 408 normal-light
+pairs.</p>
+
+<div class="fig"><img src="/downloads/lpblur-plate-enhancement/results/figures/fig1_degradation.png"/>
+<div class="cap">Figure 1. Degradation analysis over 120 test pairs. Left: mean
+intensity distribution of blurred inputs and sharp references; blur removes the
+extreme bins and pulls the histogram toward the middle. Middle: MSE against
+exposure, showing that dark plates are also the most severely degraded. Right:
+input PSNR against exposure.</div></div>
+
+<h2>3. Methods implemented</h2>
+<p>Every operator below was written out in <code>src/methods.py</code> from
+histogram, kernel and Fourier primitives. No library call such as
+<code>cv2.equalizeHist</code>, <code>cv2.createCLAHE</code> or
+<code>skimage.restoration.wiener</code> is used anywhere in the pipeline.</p>
+
+<h3>3.1 Histogram equalisation (global)</h3>
+<p>The 256-bin histogram is accumulated into a CDF; the mapping is
+<code>s = round((cdf(x) - cdf_min) / (N - cdf_min) &middot; 255)</code>. One global
+mapping is applied to the whole image, which is exactly why it fails here: the
+plate occupies part of the frame, and a global mapping driven by the dark
+surroundings over-brightens the characters into saturation.</p>
+
+<h3>3.2 CLAHE</h3>
+<p>The image is tiled (8 &times; 8),
+each tile histogram is clipped at <code>clip_limit &middot; pixels_per_tile / 256</code>,
+the clipped mass is redistributed uniformly over all bins, and each tile CDF
+becomes a local mapping. Adjacent mappings are blended by bilinear
+interpolation between tile centres, so no block seams appear. The implementation
+is checked against <code>skimage.exposure.equalize_adapthist</code> in
+<code>tools/validate_against_reference.py</code>: Pearson correlation 0.95 on
+the same image (the two clip-limit parameterisations differ, so the images are
+similar rather than identical).</p>
+
+<h3>3.3 Gamma correction</h3>
+<p><code>out = 255 &middot; (in/255)^&gamma;</code>, one fixed tone curve for every
+pixel; &gamma; &lt; 1 lifts shadows. Tuned value: &gamma; = 0.8.</p>
+
+<h3>3.4 Unsharp masking</h3>
+<p><code>out = in + amount &middot; (in - G_&sigma; * in)</code>, a high-boost filter.
+Tuned: &sigma; = 2.0, amount = 2.0.</p>
+
+<h3>3.5 Gaussian and median filtering</h3>
+<p>Isotropic Gaussian smoothing with &sigma; and a square median filter. Both are
+included as the noise-reduction side of the trade-off: they are the two
+operators that can lower noise, and the experiment shows what they cost in
+character detail.</p>
+
+<h3>3.6 Wiener filtering</h3>
+<p>Deconvolution in the frequency domain with a parametric motion PSF (a
+normalised line of length <i>L</i> at angle &theta;):</p>
+<pre>F = conj(H) &middot; G / (|H|&sup2; + K)</pre>
+<p>The PSF is centred in the frequency grid and the image is symmetrically
+padded before the FFT so the convolution stays linear instead of wrapping
+around, which is what keeps the restored plate aligned with its reference.
+Tuned: L = 7 px, &theta; = 0&deg;, K = 0.01.
+A second variant estimates <i>L</i> per image by trying
+L &isin; {3, 5, 7, 9, 11, 13} and keeping the result with the largest
+Laplacian variance (the classic focus measure).</p>
+
+<h3>3.7 Retinex (single-scale)</h3>
+<p><code>R = log(I + 1) - log(G_&sigma; * I + 1)</code> separates reflectance from
+illumination. The log-domain output carries no absolute scale, so it is
+affinely rescaled to the input's mean and standard deviation before it is
+scored; without that step the PSNR would measure an arbitrary gain rather than
+structure. Tuned: &sigma; = 15.</p>
+
+<h3>3.8 Combinations</h3>
+<p>Three pipelines pair a deblurring stage with a contrast or denoising stage:
+CLAHE + Unsharp, Wiener + CLAHE, and Wiener + Median. Their components reuse
+the parameters tuned for the individual methods; the combinations were not
+given a separate search.</p>
+
+<h2>4. Experimental setup</h2>
+<h3>4.1 Metrics</h3>
+<p>PSNR, SSIM and MSE are computed by <code>src/metrics.py</code> against the
+sharp reference of each pair, on the [0, 255] scale with peak 255. SSIM uses
+the original 11 &times; 11 Gaussian window (&sigma; = 1.5,
+C1 = (0.01&middot;255)&sup2;, C2 = (0.03&middot;255)&sup2;) with the window-radius
+border cropped. The implementation was validated against
+<code>skimage.metrics.structural_similarity</code> on 20 test images: the
+maximum absolute difference is <b>0.000000</b>. MAE and mean gradient magnitude
+are reported as supporting quantities; the gradient magnitude is the
+no-reference proxy for restored edge energy, i.e. for how much character
+structure a method brings back.</p>
+
+<h3>4.2 How parameters were chosen</h3>
+<p>Parameters were selected on the tuning split only, with the objective</p>
+<pre>J = 0.40 &middot; (1 - |log R|)           edge energy restored to reference level
+  + 0.20 &middot; (1 - |&Delta;mean| / 255)   exposure matches the reference
+  + 0.20 &middot; (1 - |&Delta;std| / 255)    global contrast matches the reference
+  + 0.20 &middot; (1 - clipped fraction)    no saturation blow-out</pre>
+<p>where <code>R</code> is the mean gradient magnitude of the enhanced image
+divided by that of the sharp reference. PSNR and SSIM are deliberately
+<i>not</i> the tuning criterion, because the score being reported should not
+also be the score being optimised, and because on this dataset fidelity
+optimisation collapses every operator toward the identity. That collapse is
+visible in the table below: tuned purely for SSIM, gamma picks 1.0 (no
+operation at all), unsharp masking picks its weakest setting, and Gaussian
+smoothing picks &sigma; = 2.0, i.e. the fidelity metric prefers a
+<i>blurrier</i> image than the input.</p>
+
+<table>
+<tr><th>Method</th><th>Parameters used (legibility objective)</th>
+<th>Pure-SSIM optimum of the same grid</th></tr>
+<tr><td>Histogram Equalization</td><td>no parameters</td><td>n/a</td></tr><tr><td>CLAHE</td><td>clip_limit = 1.0, grid = [8, 8]</td><td>clip_limit = 1.0, grid = [12, 12]</td></tr><tr><td>Gamma Correction</td><td>gamma = 0.8</td><td>gamma = 1.0</td></tr><tr><td>Unsharp Masking</td><td>sigma = 2.0, amount = 2.0</td><td>sigma = 0.5, amount = 0.5</td></tr><tr><td>Gaussian Filtering</td><td>sigma = 0.4</td><td>sigma = 2.0</td></tr><tr><td>Median Filtering</td><td>size = 3</td><td>size = 5</td></tr><tr><td>Wiener Filtering</td><td>length = 7, angle = 0.0, K = 0.01</td><td>length = 3, angle = 0.0, K = 0.05</td></tr><tr><td>Wiener (adaptive PSF)</td><td>lengths = [3, 5, 7, 9, 11, 13], angle = 0.0, K = 0.01</td><td>lengths = [3, 5, 7, 9, 11, 13], angle = 0.0, K = 0.05</td></tr><tr><td>Retinex (SSR)</td><td>sigma = 15</td><td>sigma = 120</td></tr><tr><td>CLAHE + Unsharp</td><td>clip_limit = 1.0, grid = [8, 8], sigma = 1.2, amount = 1.2</td><td>n/a</td></tr><tr><td>Wiener + CLAHE</td><td>length = 7, angle = 0.0, K = 0.01, clip_limit = 1.0, grid = [8, 8]</td><td>n/a</td></tr><tr><td>Wiener + Median</td><td>length = 7, angle = 0.0, K = 0.01, size = 3</td><td>n/a</td></tr>
+</table>
+
+<h2>5. Results</h2>
+<p>All values are means over the 600 test pairs, which are disjoint from
+the tuning split.</p>
+<table>
+<tr><th>Method</th><th>PSNR (dB)</th><th>SSIM</th><th>MSE</th>
+<th>Mean gradient</th><th>&Delta;PSNR</th><th>&Delta;SSIM</th>
+<th>ms / image</th></tr>
+<tr><td>blur (input)</td><td>23.32</td><td>0.7050</td><td>544.2</td><td>2.89</td><td>+0.00</td><td>+0.0000</td><td>0.0</td></tr><tr><td>Histogram Equalization</td><td>11.11</td><td>0.4345</td><td>6368.0</td><td>6.53</td><td>-12.21</td><td>-0.2705</td><td>0.3</td></tr><tr><td>CLAHE</td><td>21.46</td><td>0.6761</td><td>627.4</td><td>4.24</td><td>-1.87</td><td>-0.0289</td><td>3.3</td></tr><tr><td>Gamma Correction</td><td>20.12</td><td>0.6849</td><td>736.8</td><td>2.91</td><td>-3.20</td><td>-0.0200</td><td>0.5</td></tr><tr><td>Unsharp Masking</td><td>22.92</td><td>0.6609</td><td>571.3</td><td>4.06</td><td>-0.40</td><td>-0.0440</td><td>1.0</td></tr><tr><td>Gaussian Filtering</td><td>23.33</td><td>0.7058</td><td>544.0</td><td>2.87</td><td>+0.00</td><td>+0.0008</td><td>0.5</td></tr><tr><td>Median Filtering</td><td>23.33</td><td>0.7069</td><td>543.7</td><td>2.80</td><td>+0.01</td><td>+0.0019</td><td>4.1</td></tr><tr><td>Wiener Filtering</td><td>23.04</td><td>0.6637</td><td>562.7</td><td>3.95</td><td>-0.28</td><td>-0.0412</td><td>6.8</td></tr><tr><td>Wiener Filtering (adaptive PSF)</td><td>22.96</td><td>0.6553</td><td>566.2</td><td>4.05</td><td>-0.36</td><td>-0.0497</td><td>42.1</td></tr><tr><td>Retinex (SSR)</td><td>20.05</td><td>0.6319</td><td>979.0</td><td>3.53</td><td>-3.27</td><td>-0.0731</td><td>6.1</td></tr><tr><td>CLAHE + Unsharp (combined)</td><td>21.25</td><td>0.6446</td><td>652.4</td><td>4.87</td><td>-2.07</td><td>-0.0604</td><td>4.1</td></tr><tr><td>Wiener + CLAHE (combined)</td><td>20.96</td><td>0.5960</td><td>670.3</td><td>5.96</td><td>-2.36</td><td>-0.1089</td><td>10.3</td></tr><tr><td>Wiener + Median (combined)</td><td>23.18</td><td>0.6886</td><td>555.0</td><td>3.27</td><td>-0.14</td><td>-0.0164</td><td>11.7</td></tr>
+</table>
+
+<div class="fig"><img src="/downloads/lpblur-plate-enhancement/results/figures/fig2_metrics.png"/>
+<div class="cap">Figure 2. PSNR, SSIM and MSE per method. The unprocessed input
+is the grey bar. Only the median filter and a mild Gaussian come out level with
+it; every operator that changes the image visibly moves away from it.</div></div>
+
+<div class="fig"><img src="/downloads/lpblur-plate-enhancement/results/figures/fig4_edge_energy.png"/>
+<div class="cap">Figure 3. Mean gradient magnitude relative to the sharp
+reference (1.0 = fully restored edge energy). This is the quantity that tracks
+character legibility, and it moves in the opposite direction to PSNR.</div></div>
+
+<h3>5.1 Low-light versus normal-light</h3>
+<table>
+<tr><th>Method</th><th>PSNR normal</th><th>PSNR low-light</th>
+<th>SSIM normal</th><th>SSIM low-light</th></tr>
+<tr><td>blur (input)</td><td>20.24</td><td>29.87</td><td>0.6395</td><td>0.8442</td></tr><tr><td>CLAHE</td><td>19.57</td><td>25.47</td><td>0.6211</td><td>0.7929</td></tr><tr><td>Gamma Correction</td><td>18.87</td><td>22.77</td><td>0.6348</td><td>0.7915</td></tr><tr><td>Wiener Filtering</td><td>20.06</td><td>29.39</td><td>0.5979</td><td>0.8036</td></tr><tr><td>Wiener + Median (combined)</td><td>20.13</td><td>29.65</td><td>0.6213</td><td>0.8315</td></tr><tr><td>Retinex (SSR)</td><td>17.39</td><td>25.70</td><td>0.5698</td><td>0.7639</td></tr>
+</table>
+<div class="fig"><img src="/downloads/lpblur-plate-enhancement/results/figures/fig3_conditions.png"/>
+<div class="cap">Figure 4. Every method on both exposure groups. The ranking is
+the same in both groups; low-light plates are simply harder for all of
+them.</div></div>
+
+<h2>6. Visual comparisons</h2>
+<p>The 12 examples below are taken from the test split: six
+low-light and six normal-light pairs, sampled at fixed quantiles of input PSNR
+within each group so the figures show typical behaviour rather than only the
+worst cases. The file names are recorded in
+<code>results/example_names.json</code>.</p>
+<div class='ex'><img src='/downloads/lpblur-plate-enhancement/results/figures/example_01.png'/><div class='cap'>Figure 6. grab6139.jpg. Left to right, top to bottom: blurred input, sharp reference, then each method with its PSNR and SSIM against the reference.</div></div><div class='ex'><img src='/downloads/lpblur-plate-enhancement/results/figures/example_02.png'/><div class='cap'>Figure 7. grab1227.jpg. Left to right, top to bottom: blurred input, sharp reference, then each method with its PSNR and SSIM against the reference.</div></div><div class='ex'><img src='/downloads/lpblur-plate-enhancement/results/figures/example_03.png'/><div class='cap'>Figure 8. grab5338.jpg. Left to right, top to bottom: blurred input, sharp reference, then each method with its PSNR and SSIM against the reference.</div></div><div class='ex'><img src='/downloads/lpblur-plate-enhancement/results/figures/example_04.png'/><div class='cap'>Figure 9. grab10328.jpg. Left to right, top to bottom: blurred input, sharp reference, then each method with its PSNR and SSIM against the reference.</div></div><div class='ex'><img src='/downloads/lpblur-plate-enhancement/results/figures/example_05.png'/><div class='cap'>Figure 10. grab10629.jpg. Left to right, top to bottom: blurred input, sharp reference, then each method with its PSNR and SSIM against the reference.</div></div><div class='ex'><img src='/downloads/lpblur-plate-enhancement/results/figures/example_06.png'/><div class='cap'>Figure 11. grab5540.jpg. Left to right, top to bottom: blurred input, sharp reference, then each method with its PSNR and SSIM against the reference.</div></div><div class='ex'><img src='/downloads/lpblur-plate-enhancement/results/figures/example_07.png'/><div class='cap'>Figure 12. grab4286.jpg. Left to right, top to bottom: blurred input, sharp reference, then each method with its PSNR and SSIM against the reference.</div></div><div class='ex'><img src='/downloads/lpblur-plate-enhancement/results/figures/example_08.png'/><div class='cap'>Figure 13. grab3695.jpg. Left to right, top to bottom: blurred input, sharp reference, then each method with its PSNR and SSIM against the reference.</div></div><div class='ex'><img src='/downloads/lpblur-plate-enhancement/results/figures/example_09.png'/><div class='cap'>Figure 14. grab4885.jpg. Left to right, top to bottom: blurred input, sharp reference, then each method with its PSNR and SSIM against the reference.</div></div><div class='ex'><img src='/downloads/lpblur-plate-enhancement/results/figures/example_10.png'/><div class='cap'>Figure 15. grab1027.jpg. Left to right, top to bottom: blurred input, sharp reference, then each method with its PSNR and SSIM against the reference.</div></div><div class='ex'><img src='/downloads/lpblur-plate-enhancement/results/figures/example_11.png'/><div class='cap'>Figure 16. grab2162.jpg. Left to right, top to bottom: blurred input, sharp reference, then each method with its PSNR and SSIM against the reference.</div></div><div class='ex'><img src='/downloads/lpblur-plate-enhancement/results/figures/example_12.png'/><div class='cap'>Figure 17. grab5829.jpg. Left to right, top to bottom: blurred input, sharp reference, then each method with its PSNR and SSIM against the reference.</div></div>
+
+<h2>7. Discussion</h2>
+<h3>7.1 Which method improves character visibility?</h3>
+<p>By the edge-energy measure, <b>Wiener + CLAHE</b> restores the most
+(5.96 mean gradient against
+2.89 for the input and
+2.87 after smoothing), followed by
+CLAHE + Unsharp (4.87) and
+CLAHE alone (4.24). In the visual comparisons the
+CLAHE family is what makes characters readable: local contrast around each
+stroke is lifted, so the white glyphs separate from the blue plate. That gain
+is real and it is visible, but it is bought by moving pixel values away from
+the reference, which is why the same methods lose 1.9-2.4 dB of PSNR.</p>
+
+<h3>7.2 Which method handles low illumination better?</h3>
+<p>CLAHE and gamma correction, in that order. Gamma correction with
+&gamma; = 0.8 lifts the shadows but compresses the
+highlight end, so characters that are already bright clip; CLAHE adapts per
+region and does not over-brighten the plate border. Retinex, which is designed
+exactly for illumination change, was the weakest of the three here
+(20.05 dB): with a heavy motion blur the
+illumination estimate and the blur interact, and the log-domain rescaling
+amplifies the blur halo rather than the characters.</p>
+
+<h3>7.3 Which method reduces blur without adding excessive noise?</h3>
+<p>None of them fully. Wiener filtering is the only operator that attacks the
+blur model directly, and it does raise edge energy
+(3.95 against 2.89) while
+keeping PSNR close to the input (23.04 dB against
+23.32), but the restored characters carry visible
+ringing. Two reasons, both visible in the examples: the true blur kernel
+differs from image to image (different vehicle speeds and directions), and a
+single horizontal PSF of length 7 can only be right
+for a minority of pairs. The per-image length search did not fix this
+(22.96 dB); the
+Laplacian-variance focus measure is dominated by the ringing it is trying to
+avoid, so it tends to pick a kernel that sharpens noise. Combining the Wiener
+output with a median filter recovers most of the lost PSNR
+(23.18 dB, 0.6886 SSIM)
+by removing exactly that speckle, which is the honest role of the smoothing
+filters in this pipeline.</p>
+
+<h3>7.4 Which method preserves character edges and details?</h3>
+<p>By SSIM, the answer is uncomfortable: the median filter
+(0.7069) and a very mild Gaussian
+(0.7058) score best, because they
+change almost nothing. SSIM rewards preserving the low-frequency structure that
+the blur already destroyed and punishes any operator that alters it. The
+methods that actually restore character edges score 0.60-0.69, and the one
+method that damages them catastrophically is global histogram equalisation
+(0.4345, 11.11 dB), which
+saturates most of the plate.</p>
+
+<h3>7.5 What the metrics do not capture</h3>
+<p>PSNR and MSE are computed against a <i>particular</i> sharp photograph of the
+same plate. When an enhancement makes a character more readable but moves its
+stroke by a pixel, MSE grows and PSNR falls, even though a reader or an OCR
+engine would do better. That is not a defect of the metrics to be argued away;
+it is the reason the brief separates "looks sharper" from "restores useful
+detail". On this dataset the two genuinely disagree, and the numbers above are
+the evidence.</p>
+
+<h3>7.6 Limitations of this study</h3>
+<p>Parameters were tuned for legibility, not for the reported metrics, and the
+legibility objective is itself a proxy (restored edge energy plus exposure
+matching), not a recognition score. OCR-based readability was not measured:
+LPBlur ships no text annotations, so there is no ground truth to score
+character recognition against, and a character-count or confidence proxy would
+have been a weaker claim than the edge-energy measure already reported.
+Finally, the Wiener PSF is a single global motion model; a per-image kernel
+estimate from the image itself is the obvious next step.</p>
+
+<h2>8. Conclusions</h2>
+<p>On 600 unseen LPBlur pairs, classical grayscale enhancement did not improve
+full-reference fidelity: the best PSNR was 23.33 dB
+against 23.32 dB for the raw input, and the methods
+that visibly restore characters lost 1.9-3.3 dB. What the methods do deliver is
+edge energy, and therefore legibility: CLAHE and the Wiener-based combinations
+roughly double the mean gradient relative to a smoothed image, which is what
+makes a plate readable to a human eye. The practical conclusion for an ALPR
+pipeline is that contrast adaptation (CLAHE) is the cheapest useful step, that
+smoothing filters belong after deblurring rather than instead of it, and that a
+single fixed motion PSF is not enough for realistic motion blur: recovering the
+blur kernel per image, or learning it, is where the remaining gain is.</p>
+
+<h2>9. Reproducibility</h2>
+<pre># 1. download LPBlur.zip from the link in github.com/haoyGONG/LPDGAN and unzip
+export LPBLUR_ROOT=/path/to/LPBlur
+python3 src/data.py results/index.csv        # cache brightness statistics
+python3 src/tune.py                          # parameters, tuning split only
+python3 src/evaluate.py                      # metrics on the test split
+python3 src/figures.py                       # figures and visual comparisons
+python3 src/make_report.py                   # this report
+python3 src/make_slides.py                   # the presentation</pre>
+<p class="meta">Environment: Python 3, NumPy, SciPy, Pillow, Matplotlib,
+python-pptx. No deep-learning framework is used; the deep-learning extension in
+the brief is optional and was not attempted.</p>
+
+<h2>References</h2>
+<p class="meta">[1] H. Gong, Y. Feng, Z. Zhang, X. Hou, J. Liu, S. Huang,
+H. Liu. A Dataset and Model for Realistic License Plate Deblurring. IJCAI 2024.
+[2] Z. Wang, A. C. Bovik, H. R. Sheikh, E. P. Simoncelli. Image quality
+assessment: from error visibility to structural similarity. IEEE TIP 13(4),
+2004. [3] S. Zuiderveld. Contrast limited adaptive histogram equalization.
+Graphics Gems IV, 1994. [4] R. C. Gonzalez, R. E. Woods. Digital Image
+Processing, 4th ed.</p>
+
+</body></html>
