@@ -40,6 +40,8 @@ def build():
     n_nl = int(nl[0]["n"]) if nl else 0
 
     def row(method, note=""):
+        if method not in S:
+            return ""
         r = S[method]
         return ("<tr><td>%s</td><td>%.2f</td><td>%.4f</td><td>%.1f</td>"
                 "<td>%.2f</td><td>%+.2f</td><td>%+.4f</td><td>%.1f</td></tr>"
@@ -53,7 +55,8 @@ def build():
                            "Gamma Correction", "Unsharp Masking",
                            "Gaussian Filtering", "Median Filtering",
                            "Wiener Filtering", "Wiener Filtering (adaptive PSF)",
-                           "Retinex (SSR)", "CLAHE + Unsharp (combined)",
+                           "Richardson-Lucy",
+                           "Richardson-Lucy (adaptive PSF)", "Retinex (SSR)", "CLAHE + Unsharp (combined)",
                            "Wiener + CLAHE (combined)",
                            "Wiener + Median (combined)"])
 
@@ -378,6 +381,21 @@ output with a median filter recovers most of the lost PSNR
 ({float(combo_wm['psnr_mean']):.2f} dB, {float(combo_wm['ssim_mean']):.4f} SSIM)
 by removing exactly that speckle, which is the honest role of the smoothing
 filters in this pipeline.</p>
+<p>Richardson-Lucy deconvolution, added as the iterative alternative to Wiener
+filtering and tuned under the same objective (PSF length
+{params['richardson_lucy']['length']} px, {params['richardson_lucy']['iterations']} iterations), did
+not do better: {float(S['Richardson-Lucy']['psnr_mean']):.2f} dB and SSIM
+{float(S['Richardson-Lucy']['ssim_mean']):.4f}, with mean gradient
+{float(S['Richardson-Lucy']['grad_mean']):.2f} against
+{float(wiener['grad_mean']):.2f} for Wiener, at
+{float(S['Richardson-Lucy']['runtime_ms']):.0f} ms per image instead of
+{float(wiener['runtime_ms']):.0f} ms. Iterating a wrong PSF harder sharpens the
+wrong thing: RL is non-negatively constrained and cannot undo a PSF that points
+the wrong way, so on plates whose true motion direction differs from the assumed
+horizontal kernel it adds ringing without recovering strokes. The per-image PSF
+search variant is implemented and tuned as well, but its search costs several
+times the fixed version and was not carried into the headline table; its code
+path is exercised by the example figures.</p>
 
 <h3>7.4 Which method preserves character edges and details?</h3>
 <p>By SSIM, the answer is uncomfortable: the median filter

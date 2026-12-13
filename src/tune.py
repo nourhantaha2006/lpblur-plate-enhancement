@@ -104,6 +104,12 @@ def grid_for(method, base):
                 for K in [0.002, 0.01, 0.05]]
     if method == "retinex":
         return [{"sigma": s} for s in [15, 30, 60, 120]]
+    if method == "richardson_lucy":
+        return [{"length": L, "angle": 0.0, "iterations": it}
+                for L, it in itertools.product([5, 7, 9, 11], [10, 20, 30])]
+    if method == "richardson_lucy_adaptive":
+        return [{"lengths": [3, 5, 7, 9, 11, 13], "angle": 0.0,
+                 "iterations": it} for it in [10, 20]]
     if method == "combo_clahe_unsharp":
         c = base["clahe"]
         return [{"clip_limit": c["clip_limit"], "grid": list(c["grid"]),
@@ -141,6 +147,12 @@ def make_fn(method, p):
             x, tuple(p["lengths"]), p["angle"], p["K"])
     if method == "retinex":
         return lambda x: methods.retinex_ssr(x, p["sigma"])
+    if method == "richardson_lucy":
+        psf = methods.motion_psf(p["length"], p["angle"])
+        return lambda x: methods.richardson_lucy(x, psf, p["iterations"])
+    if method == "richardson_lucy_adaptive":
+        return lambda x: methods.richardson_lucy_adaptive(
+            x, tuple(p["lengths"]), p["angle"], p["iterations"])
     if method == "combo_clahe_unsharp":
         return lambda x: methods.unsharp_mask(
             methods.clahe(x, p["clip_limit"], tuple(p["grid"])),
@@ -158,7 +170,8 @@ def make_fn(method, p):
 
 
 ORDER = ["hist_eq", "clahe", "gamma", "unsharp", "gaussian", "median",
-         "wiener", "wiener_adaptive", "retinex",
+         "wiener", "wiener_adaptive", "richardson_lucy",
+         "richardson_lucy_adaptive", "retinex",
          "combo_clahe_unsharp", "combo_wiener_clahe", "combo_wiener_median"]
 
 

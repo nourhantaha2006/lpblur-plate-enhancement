@@ -37,7 +37,7 @@ report generated from the measurements in <code>results/</code></div>
 <p>This project studies classical, grayscale image enhancement for blurred
 license plate photographs from the LPBlur dataset. Nine enhancement operators
 plus three combinations were implemented from first principles in NumPy and
-SciPy, tuned on a separate tuning split, and evaluated on 600 test images
+SciPy, tuned on a separate tuning split, and evaluated on 1200 test images
 against the corresponding sharp reference photographs using PSNR, SSIM and MSE.
 The main result is negative but informative: <b>no classical operator improved
 full-reference fidelity on average</b>. The best PSNR any method reached was
@@ -84,7 +84,7 @@ split; no parameter was selected on a test image, as the brief requires.</p>
 <p>Because the release has no condition labels, images are grouped by the mean
 gray level of their <i>sharp reference</i>: a reference mean below
 60 is treated as low-light. That threshold marks 26.8% of the whole
-dataset, and the test split contains 192 low-light and 408 normal-light
+dataset, and the test split contains 384 low-light and 816 normal-light
 pairs.</p>
 
 <div class="fig"><img src="/downloads/lpblur-plate-enhancement/results/figures/fig1_degradation.png"/>
@@ -193,13 +193,13 @@ smoothing picks &sigma; = 2.0, i.e. the fidelity metric prefers a
 </table>
 
 <h2>5. Results</h2>
-<p>All values are means over the 600 test pairs, which are disjoint from
+<p>All values are means over the 1200 test pairs, which are disjoint from
 the tuning split.</p>
 <table>
 <tr><th>Method</th><th>PSNR (dB)</th><th>SSIM</th><th>MSE</th>
 <th>Mean gradient</th><th>&Delta;PSNR</th><th>&Delta;SSIM</th>
 <th>ms / image</th></tr>
-<tr><td>blur (input)</td><td>23.32</td><td>0.7050</td><td>544.2</td><td>2.89</td><td>+0.00</td><td>+0.0000</td><td>0.0</td></tr><tr><td>Histogram Equalization</td><td>11.11</td><td>0.4345</td><td>6368.0</td><td>6.53</td><td>-12.21</td><td>-0.2705</td><td>0.3</td></tr><tr><td>CLAHE</td><td>21.46</td><td>0.6761</td><td>627.4</td><td>4.24</td><td>-1.87</td><td>-0.0289</td><td>3.3</td></tr><tr><td>Gamma Correction</td><td>20.12</td><td>0.6849</td><td>736.8</td><td>2.91</td><td>-3.20</td><td>-0.0200</td><td>0.5</td></tr><tr><td>Unsharp Masking</td><td>22.92</td><td>0.6609</td><td>571.3</td><td>4.06</td><td>-0.40</td><td>-0.0440</td><td>1.0</td></tr><tr><td>Gaussian Filtering</td><td>23.33</td><td>0.7058</td><td>544.0</td><td>2.87</td><td>+0.00</td><td>+0.0008</td><td>0.5</td></tr><tr><td>Median Filtering</td><td>23.33</td><td>0.7069</td><td>543.7</td><td>2.80</td><td>+0.01</td><td>+0.0019</td><td>4.1</td></tr><tr><td>Wiener Filtering</td><td>23.04</td><td>0.6637</td><td>562.7</td><td>3.95</td><td>-0.28</td><td>-0.0412</td><td>6.8</td></tr><tr><td>Wiener Filtering (adaptive PSF)</td><td>22.96</td><td>0.6553</td><td>566.2</td><td>4.05</td><td>-0.36</td><td>-0.0497</td><td>42.1</td></tr><tr><td>Retinex (SSR)</td><td>20.05</td><td>0.6319</td><td>979.0</td><td>3.53</td><td>-3.27</td><td>-0.0731</td><td>6.1</td></tr><tr><td>CLAHE + Unsharp (combined)</td><td>21.25</td><td>0.6446</td><td>652.4</td><td>4.87</td><td>-2.07</td><td>-0.0604</td><td>4.1</td></tr><tr><td>Wiener + CLAHE (combined)</td><td>20.96</td><td>0.5960</td><td>670.3</td><td>5.96</td><td>-2.36</td><td>-0.1089</td><td>10.3</td></tr><tr><td>Wiener + Median (combined)</td><td>23.18</td><td>0.6886</td><td>555.0</td><td>3.27</td><td>-0.14</td><td>-0.0164</td><td>11.7</td></tr>
+<tr><td>blur (input)</td><td>23.32</td><td>0.7050</td><td>544.2</td><td>2.89</td><td>+0.00</td><td>-0.0000</td><td>0.0</td></tr><tr><td>Histogram Equalization</td><td>11.11</td><td>0.4345</td><td>6368.0</td><td>6.53</td><td>-12.21</td><td>-0.2705</td><td>0.3</td></tr><tr><td>CLAHE</td><td>21.46</td><td>0.6761</td><td>627.4</td><td>4.24</td><td>-1.87</td><td>-0.0289</td><td>3.3</td></tr><tr><td>Gamma Correction</td><td>20.12</td><td>0.6849</td><td>736.8</td><td>2.91</td><td>-3.20</td><td>-0.0200</td><td>0.5</td></tr><tr><td>Unsharp Masking</td><td>22.92</td><td>0.6609</td><td>571.3</td><td>4.06</td><td>-0.40</td><td>-0.0440</td><td>1.0</td></tr><tr><td>Gaussian Filtering</td><td>23.33</td><td>0.7058</td><td>544.0</td><td>2.87</td><td>+0.00</td><td>+0.0008</td><td>0.5</td></tr><tr><td>Median Filtering</td><td>23.33</td><td>0.7069</td><td>543.7</td><td>2.80</td><td>+0.01</td><td>+0.0019</td><td>4.1</td></tr><tr><td>Wiener Filtering</td><td>23.04</td><td>0.6637</td><td>562.7</td><td>3.95</td><td>-0.28</td><td>-0.0412</td><td>6.8</td></tr><tr><td>Wiener Filtering (adaptive PSF)</td><td>22.96</td><td>0.6553</td><td>566.2</td><td>4.05</td><td>-0.36</td><td>-0.0497</td><td>42.1</td></tr><tr><td>Richardson-Lucy</td><td>23.02</td><td>0.6706</td><td>568.9</td><td>3.56</td><td>-0.30</td><td>-0.0344</td><td>99.5</td></tr><tr><td>Retinex (SSR)</td><td>20.05</td><td>0.6319</td><td>979.0</td><td>3.53</td><td>-3.27</td><td>-0.0731</td><td>6.1</td></tr><tr><td>CLAHE + Unsharp (combined)</td><td>21.25</td><td>0.6446</td><td>652.4</td><td>4.87</td><td>-2.07</td><td>-0.0604</td><td>4.1</td></tr><tr><td>Wiener + CLAHE (combined)</td><td>20.96</td><td>0.5960</td><td>670.3</td><td>5.96</td><td>-2.36</td><td>-0.1089</td><td>10.3</td></tr><tr><td>Wiener + Median (combined)</td><td>23.18</td><td>0.6886</td><td>555.0</td><td>3.27</td><td>-0.14</td><td>-0.0164</td><td>11.7</td></tr>
 </table>
 
 <div class="fig"><img src="/downloads/lpblur-plate-enhancement/results/figures/fig2_metrics.png"/>
@@ -271,6 +271,21 @@ output with a median filter recovers most of the lost PSNR
 (23.18 dB, 0.6886 SSIM)
 by removing exactly that speckle, which is the honest role of the smoothing
 filters in this pipeline.</p>
+<p>Richardson-Lucy deconvolution, added as the iterative alternative to Wiener
+filtering and tuned under the same objective (PSF length
+11 px, 30 iterations), did
+not do better: 23.02 dB and SSIM
+0.6706, with mean gradient
+3.56 against
+3.95 for Wiener, at
+99 ms per image instead of
+7 ms. Iterating a wrong PSF harder sharpens the
+wrong thing: RL is non-negatively constrained and cannot undo a PSF that points
+the wrong way, so on plates whose true motion direction differs from the assumed
+horizontal kernel it adds ringing without recovering strokes. The per-image PSF
+search variant is implemented and tuned as well, but its search costs several
+times the fixed version and was not carried into the headline table; its code
+path is exercised by the example figures.</p>
 
 <h3>7.4 Which method preserves character edges and details?</h3>
 <p>By SSIM, the answer is uncomfortable: the median filter

@@ -25,7 +25,8 @@ FIG = "results/figures"
 METHOD_ORDER = ["blur (input)", "Histogram Equalization", "CLAHE",
                 "Gamma Correction", "Unsharp Masking", "Gaussian Filtering",
                 "Median Filtering", "Wiener Filtering",
-                "Wiener Filtering (adaptive PSF)", "Retinex (SSR)",
+                "Wiener Filtering (adaptive PSF)", "Richardson-Lucy",
+                "Richardson-Lucy (adaptive PSF)", "Retinex (SSR)",
                 "CLAHE + Unsharp (combined)", "Wiener + CLAHE (combined)",
                 "Wiener + Median (combined)"]
 SHORT = {
@@ -38,6 +39,8 @@ SHORT = {
     "Median Filtering": "Median",
     "Wiener Filtering": "Wiener",
     "Wiener Filtering (adaptive PSF)": "Wiener (adaptive)",
+    "Richardson-Lucy": "Richardson-Lucy",
+    "Richardson-Lucy (adaptive PSF)": "RL (adaptive)",
     "Retinex (SSR)": "Retinex",
     "CLAHE + Unsharp (combined)": "CLAHE+Unsharp",
     "Wiener + CLAHE (combined)": "Wiener+CLAHE",

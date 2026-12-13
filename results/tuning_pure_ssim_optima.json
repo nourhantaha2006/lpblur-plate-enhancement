@@ -66,5 +66,28 @@
    "K": 0.05
   },
   "ssim": 0.726911393391532
+ },
+ "richardson_lucy": {
+  "params": {
+   "length": 5,
+   "angle": 0.0,
+   "iterations": 10
+  },
+  "ssim": 0.7529310436869199
+ },
+ "richardson_lucy_adaptive": {
+  "params": {
+   "lengths": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13
+   ],
+   "angle": 0.0,
+   "iterations": 10
+  },
+  "ssim": 0.7560631330061878
  }
 }

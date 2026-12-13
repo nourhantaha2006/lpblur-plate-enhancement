@@ -1,5 +1,5 @@
 condition,method,n,psnr_mean,ssim_mean,mse_mean,grad_mean,psnr_delta,ssim_delta
-normal-light,blur (input),408,20.239,0.63946,745.6,3.56,+0.000,+0.00000
+normal-light,blur (input),816,20.239,0.63946,745.6,3.56,+0.000,-0.00000
 normal-light,Histogram Equalization,408,12.749,0.48345,3916.8,6.38,-7.490,-0.15601
 normal-light,CLAHE,408,19.567,0.62108,813.6,5.06,-0.672,-0.01838
 normal-light,Gamma Correction,408,18.871,0.63482,909.3,3.48,-1.368,-0.00464
@@ -8,11 +8,12 @@ normal-light,Gaussian Filtering,408,20.241,0.64019,745.4,3.53,+0.002,+0.00073
 normal-light,Median Filtering,408,20.244,0.64117,745.1,3.46,+0.004,+0.00171
 normal-light,Wiener Filtering,408,20.057,0.59791,769.6,4.72,-0.182,-0.04155
 normal-light,Wiener Filtering (adaptive PSF),408,20.029,0.59187,773.5,4.80,-0.211,-0.04759
+normal-light,Richardson-Lucy,408,20.032,0.60382,778.0,4.29,-0.207,-0.03564
 normal-light,Retinex (SSR),408,17.390,0.56979,1324.7,4.15,-2.849,-0.06967
 normal-light,CLAHE + Unsharp (combined),408,19.382,0.59318,844.4,5.73,-0.858,-0.04628
 normal-light,Wiener + CLAHE (combined),408,19.278,0.55081,858.3,6.88,-0.962,-0.08865
 normal-light,Wiener + Median (combined),408,20.132,0.62129,759.9,3.99,-0.107,-0.01817
-low-light,blur (input),192,29.869,0.84421,116.1,1.48,+0.000,+0.00000
+low-light,blur (input),384,29.869,0.84421,116.1,1.48,+0.000,-0.00000
 low-light,Histogram Equalization,192,7.637,0.33052,11576.8,6.84,-22.231,-0.51369
 low-light,CLAHE,192,25.469,0.79293,231.9,2.47,-4.400,-0.05128
 low-light,Gamma Correction,192,22.768,0.79147,370.1,1.71,-7.101,-0.05274
@@ -21,6 +22,7 @@ low-light,Gaussian Filtering,192,29.879,0.84513,116.0,1.46,+0.011,+0.00092
 low-light,Median Filtering,192,29.897,0.84644,115.8,1.40,+0.029,+0.00223
 low-light,Wiener Filtering,192,29.385,0.80364,123.0,2.31,-0.484,-0.04057
 low-light,Wiener Filtering (adaptive PSF),192,29.201,0.79001,125.8,2.47,-0.668,-0.05420
+low-light,Richardson-Lucy,192,29.370,0.81259,124.5,2.01,-0.499,-0.03162
 low-light,Retinex (SSR),192,25.703,0.76385,244.6,2.21,-4.166,-0.08036
 low-light,CLAHE + Unsharp (combined),192,25.213,0.75386,244.2,3.05,-4.656,-0.09036
 low-light,Wiener + CLAHE (combined),192,24.530,0.69217,270.7,4.02,-5.339,-0.15204

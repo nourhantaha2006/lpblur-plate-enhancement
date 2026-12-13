@@ -203,6 +203,7 @@ def main():
         "Gamma: cheap shadow lift, but clips the bright characters",
         "Unsharp masking: raises edge energy, amplifies noise and blur halo",
         "Wiener: the only true deblurrer; ringing when the assumed PSF is wrong",
+        "Richardson-Lucy (added, 30 iterations, L=11): 23.02 dB, no better than Wiener - iterating a wrong PSF sharpens the wrong thing",
         "Gaussian / median: not enhancement here \u2014 useful only after deblurring (Wiener+Median recovers most of Wiener's PSNR)",
     ], size=15)
 

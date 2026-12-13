@@ -27,7 +27,8 @@ import methods
 METHOD_ORDER = ["blur (input)", "Histogram Equalization", "CLAHE",
                 "Gamma Correction", "Unsharp Masking", "Gaussian Filtering",
                 "Median Filtering", "Wiener Filtering",
-                "Wiener Filtering (adaptive PSF)", "Retinex (SSR)",
+                "Wiener Filtering (adaptive PSF)", "Richardson-Lucy",
+                "Richardson-Lucy (adaptive PSF)", "Retinex (SSR)",
                 "CLAHE + Unsharp (combined)", "Wiener + CLAHE (combined)",
                 "Wiener + Median (combined)"]
 
@@ -39,6 +40,9 @@ def main():
     ap.add_argument("--index", default="results/index.csv")
     ap.add_argument("--out", default="results/per_image_metrics.csv")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--only", default="", help="comma separated registry keys")
+    ap.add_argument("--merge", action="store_true",
+                    help="merge into an existing per_image_metrics.csv")
     args = ap.parse_args()
 
     tuning, test, meta = data.load_split(args.split)
@@ -46,6 +50,9 @@ def main():
     with open(args.params) as fh:
         params = json.load(fh)
     registry = methods.build_methods(params)
+    if args.only:
+        keep = [k.strip() for k in args.only.split(",") if k.strip()]
+        registry = {k: v for k, v in registry.items() if k in keep}
     index = {r["name"]: r for r in data.load_index(args.index)}
 
     names = test[:args.limit] if args.limit else test
@@ -69,6 +76,20 @@ def main():
         if (i + 1) % 100 == 0:
             print("  %d/%d  (%.0fs)" % (i + 1, len(names), time.time() - t_start),
                   flush=True)
+
+    new_labels = set([label for label, _ in registry.values()])
+    if args.merge and os.path.exists(args.out):
+        old = []
+        with open(args.out) as fh:
+            for r in csv.DictReader(fh):
+                if r["method"] in new_labels:
+                    continue
+                for k in ("mse", "psnr", "ssim", "mae", "grad", "runtime_ms"):
+                    r[k] = float(r[k])
+                old.append(r)
+        rows = old + rows
+        print("merged: %d existing rows kept, %d new rows added"
+              % (len(old), len(rows) - len(old)))
 
     with open(args.out, "w", newline="") as fh:
         w = csv.writer(fh)

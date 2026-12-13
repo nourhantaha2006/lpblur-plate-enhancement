@@ -225,6 +225,54 @@ def laplacian_variance(img):
 
 
 # ----------------------------------------------------------------------------
+# 6b. Richardson-Lucy deconvolution
+# ----------------------------------------------------------------------------
+def richardson_lucy(img, psf, iterations=20, eps=1e-6):
+    """Iterative Richardson-Lucy deconvolution with a known PSF.
+
+    Each iteration multiplies the current estimate by the correlation of the
+    measured image with the ratio between the measurement and the forward
+    projection of the estimate:
+
+        est <- est * ( (observed / (est * psf)) * psf^T )
+
+    All convolutions are done with FFTs on a symmetrically padded image so the
+    convolution stays linear. The estimate is clipped to [0, 2] each step to
+    keep the iteration stable.
+    """
+    x = np.clip(np.asarray(img, dtype=np.float64), 0, 255) / 255.0
+    kh, kw = psf.shape
+    pad = max(kh, kw)
+    xp = np.pad(x, ((pad, pad), (pad, pad)), mode="symmetric")
+    H, W = xp.shape
+    psf_p = np.zeros((H, W), dtype=np.float64)
+    psf_p[:kh, :kw] = psf
+    psf_p = np.roll(psf_p, (-(kh // 2), -(kw // 2)), axis=(0, 1))
+    otf = np.fft.rfft2(psf_p)
+    otf_c = np.conj(otf)
+    est = np.full((H, W), 0.5)
+    for _ in range(int(iterations)):
+        conv = np.fft.irfft2(np.fft.rfft2(est) * otf, s=(H, W))
+        ratio = xp / np.maximum(conv, eps)
+        est = est * np.fft.irfft2(np.fft.rfft2(ratio) * otf_c, s=(H, W))
+        np.clip(est, 0.0, 2.0, out=est)
+    out = est[pad:pad + x.shape[0], pad:pad + x.shape[1]] * 255.0
+    return np.clip(out, 0, 255)
+
+
+def richardson_lucy_adaptive(img, lengths=(3, 5, 7, 9, 11, 13),
+                             angle_deg=0.0, iterations=15):
+    """Richardson-Lucy with a per-image blur-length search (Laplacian focus)."""
+    best, best_score = None, -1.0
+    for length in lengths:
+        cand = richardson_lucy(img, motion_psf(length, angle_deg), iterations)
+        score = laplacian_variance(cand)
+        if score > best_score:
+            best_score, best = score, cand
+    return best
+
+
+# ----------------------------------------------------------------------------
 # 7. single-scale Retinex (illumination correction)
 # ----------------------------------------------------------------------------
 def retinex_ssr(img, sigma=30.0):
@@ -281,6 +329,17 @@ def build_methods(params):
     def m_retinex(img):
         return retinex_ssr(img, p["retinex"]["sigma"])
 
+    def m_rl(img):
+        psf = motion_psf(p["richardson_lucy"]["length"],
+                         p["richardson_lucy"]["angle"])
+        return richardson_lucy(img, psf, p["richardson_lucy"]["iterations"])
+
+    def m_rl_adapt(img):
+        return richardson_lucy_adaptive(
+            img, lengths=tuple(p["richardson_lucy_adaptive"]["lengths"]),
+            angle_deg=p["richardson_lucy_adaptive"]["angle"],
+            iterations=p["richardson_lucy_adaptive"]["iterations"])
+
     def m_combo_clahe_unsharp(img):
         return unsharp_mask(clahe(img, p["combo_clahe_unsharp"]["clip_limit"],
                                   tuple(p["combo_clahe_unsharp"]["grid"])),
@@ -311,6 +370,8 @@ def build_methods(params):
         "wiener_adaptive": ("Wiener Filtering (adaptive PSF)", m_wiener_adapt),
         "retinex": ("Retinex (SSR)", m_retinex),
         "combo_clahe_unsharp": ("CLAHE + Unsharp (combined)", m_combo_clahe_unsharp),
+        "richardson_lucy": ("Richardson-Lucy", m_rl),
+        "richardson_lucy_adaptive": ("Richardson-Lucy (adaptive PSF)", m_rl_adapt),
         "combo_wiener_clahe": ("Wiener + CLAHE (combined)", m_combo_wiener_clahe),
         "combo_wiener_median": ("Wiener + Median (combined)", m_combo_wiener_median),
     }
@@ -322,7 +383,9 @@ def _selftest():
     for fn in (hist_eq, lambda x: clahe(x, 2.0, (8, 8)), gamma_correct,
                unsharp_mask, gaussian_smooth, median_smooth,
                lambda x: wiener_deconv(x, motion_psf(9), 0.01),
-               wiener_adaptive, retinex_ssr):
+               wiener_adaptive, retinex_ssr,
+               lambda x: richardson_lucy(x, motion_psf(7), 10),
+               lambda x: richardson_lucy_adaptive(x, (3, 5), iterations=5)):
         out = fn(img)
         assert out.shape == img.shape, fn
         assert out.min() >= 0 and out.max() <= 255, fn
