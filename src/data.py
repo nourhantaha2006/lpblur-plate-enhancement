@@ -91,7 +91,7 @@ def condition_of(sharp_mean, threshold=LOWLIGHT_MEAN):
     return "low-light" if sharp_mean < threshold else "normal-light"
 
 
-def make_split(index, n_tuning=500, n_test=1000, seed=2026,
+def make_split(index, n_tuning=500, n_test=600, seed=2026,
                threshold=LOWLIGHT_MEAN):
     """Stratified split of the subset into a tuning set and a test set.
 
