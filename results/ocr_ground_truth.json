@@ -1,0 +1,53 @@
+{
+ "provenance": "Reference strings transcribed by hand from the sharp reference plate of each pair, at three times its native size, on 21 December 2026. Characters were typed as they appear on the plate, including the province character. No string was produced by OCR: an OCR-derived reference would measure agreement between two OCR runs rather than recognition of the plate.",
+ "sample": {
+  "drawn_from": "results/split.json test split (600 pairs)",
+  "seed": 2026,
+  "n_drawn": 40,
+  "n_scored": 39
+ },
+ "dropped": {
+  "grab189.jpg": "province character not readable with confidence"
+ },
+ "plates": {
+  "grab10069.jpg": "皖SY519P",
+  "grab10092.jpg": "苏E5PJ58",
+  "grab10121.jpg": "苏EJ0B22",
+  "grab1018.jpg": "苏ED99750",
+  "grab10220.jpg": "苏E737ST",
+  "grab10248.jpg": "苏EL0S71",
+  "grab1028.jpg": "苏U32677",
+  "grab10365.jpg": "苏E6L1J7",
+  "grab1039.jpg": "苏E84B7Y",
+  "grab10409.jpg": "苏U5N737",
+  "grab10419.jpg": "苏UL3V38",
+  "grab10448.jpg": "苏EJX990",
+  "grab10510.jpg": "苏EJ8V87",
+  "grab10560.jpg": "苏UD075P",
+  "grab106.jpg": "苏EJ97P8",
+  "grab10626.jpg": "苏E5J9V7",
+  "grab10629.jpg": "苏EV60E2",
+  "grab1076.jpg": "苏E09U0Y",
+  "grab1080.jpg": "苏EJ126X",
+  "grab1095.jpg": "津HJ8670",
+  "grab1210.jpg": "苏EDJ5633",
+  "grab1434.jpg": "苏EAE6318",
+  "grab1465.jpg": "苏ELL865",
+  "grab1505.jpg": "苏E22QLQ",
+  "grab1708.jpg": "苏EL8Q30",
+  "grab1756.jpg": "苏E2A035",
+  "grab1949.jpg": "苏E633QY",
+  "grab1979.jpg": "苏U0626V",
+  "grab2065.jpg": "苏ED73791",
+  "grab2118.jpg": "苏E25L3K",
+  "grab2335.jpg": "苏E977LD",
+  "grab2387.jpg": "苏EL8H01",
+  "grab2540.jpg": "苏ULR301",
+  "grab2633.jpg": "苏E2D2K9",
+  "grab2636.jpg": "苏EPM065",
+  "grab2667.jpg": "苏E2S22D",
+  "grab268.jpg": "苏E3V255",
+  "grab2688.jpg": "苏E188SB",
+  "grab2693.jpg": "苏EL3K26"
+ }
+}

@@ -1,0 +1,586 @@
+name,method,text,cer,exact
+grab10069.jpg,blur (input),际 - 一 -,1.0,False
+grab10069.jpg,Histogram Equalization,SS,0.8571428571428571,False
+grab10069.jpg,CLAHE,>.,1.0,False
+grab10069.jpg,Gamma Correction,医 - 一 - 运,1.0,False
+grab10069.jpg,Unsharp Masking,医 一 设,1.0,False
+grab10069.jpg,Gaussian Filtering,际 - 一 -,1.0,False
+grab10069.jpg,Median Filtering,——=8,1.0,False
+grab10069.jpg,Wiener Filtering,医 一 运,1.0,False
+grab10069.jpg,Wiener Filtering (adaptive PSF),医 一 运,1.0,False
+grab10069.jpg,Retinex (SSR),],1.0,False
+grab10069.jpg,CLAHE + Unsharp (combined),<9,0.8571428571428571,False
+grab10069.jpg,Richardson-Lucy,熹,1.0,False
+grab10069.jpg,Wiener + CLAHE (combined),SS.,0.8571428571428571,False
+grab10069.jpg,Wiener + Median (combined),医 - 一 - 遵,1.0,False
+grab10069.jpg,sharp reference,Bes 15197,0.5714285714285714,False
+grab10092.jpg,blur (input),医 二 一 - 一,1.0,False
+grab10092.jpg,Histogram Equalization,毛 于 泓,1.0,False
+grab10092.jpg,CLAHE,SSS,1.0,False
+grab10092.jpg,Gamma Correction,". -,~' - se “ =",0.8571428571428571,False
+grab10092.jpg,Unsharp Masking,史 = a -,1.0,False
+grab10092.jpg,Gaussian Filtering,—,1.0,False
+grab10092.jpg,Median Filtering,——,1.0,False
+grab10092.jpg,Wiener Filtering,"v ′ yy′′""4 ′^""」. “ ae |",1.0,False
+grab10092.jpg,Wiener Filtering (adaptive PSF),,1.0,False
+grab10092.jpg,Retinex (SSR),妙 孙 二,1.0,False
+grab10092.jpg,CLAHE + Unsharp (combined),I = = = ot 4,1.0,False
+grab10092.jpg,Richardson-Lucy,【`.__′ t,1.0,False
+grab10092.jpg,Wiener + CLAHE (combined),l辜:【 it a bry oe oe,1.7142857142857142,False
+grab10092.jpg,Wiener + Median (combined),【.` 一,1.0,False
+grab10092.jpg,sharp reference,张 印 J58,0.5714285714285714,False
+grab10121.jpg,blur (input),,1.0,False
+grab10121.jpg,Histogram Equalization,,1.0,False
+grab10121.jpg,CLAHE,"_ "" ` 4 = 一 ， 耆'丨二堇`-宅_-"" |",1.0,False
+grab10121.jpg,Gamma Correction,大 A,1.0,False
+grab10121.jpg,Unsharp Masking,^ =. | t z = |,1.0,False
+grab10121.jpg,Gaussian Filtering,,1.0,False
+grab10121.jpg,Median Filtering,,1.0,False
+grab10121.jpg,Wiener Filtering,′懵 二 告】 | `z-二… '、′' 二 ′',1.0,False
+grab10121.jpg,Wiener Filtering (adaptive PSF),",二 E: | | | q ; z",0.8571428571428571,False
+grab10121.jpg,Retinex (SSR),| > = ; | |,1.0,False
+grab10121.jpg,CLAHE + Unsharp (combined),; . x | ` | - _ . _ 工广】「亨三，『一 |,1.0,False
+grab10121.jpg,Richardson-Lucy,` ' 亡童署二鼻 | t ; _ | | | |,1.0,False
+grab10121.jpg,Wiener + CLAHE (combined),` 摹 丨 “ KS,1.0,False
+grab10121.jpg,Wiener + Median (combined),""" =. 【 ` : 丁",1.0,False
+grab10121.jpg,sharp reference,| - 082: |,0.7142857142857143,False
+grab1018.jpg,blur (input),ic DU,0.875,False
+grab1018.jpg,Histogram Equalization,= S23 ay,1.0,False
+grab1018.jpg,CLAHE,= / hae 1 =,1.0,False
+grab1018.jpg,Gamma Correction,"="" a -",1.0,False
+grab1018.jpg,Unsharp Masking,喜 nt = +,1.0,False
+grab1018.jpg,Gaussian Filtering,=,1.0,False
+grab1018.jpg,Median Filtering,广 标 .,1.0,False
+grab1018.jpg,Wiener Filtering,,1.0,False
+grab1018.jpg,Wiener Filtering (adaptive PSF),晨 膘 | `!… ` 雹累曹嘱' | ‖,1.0,False
+grab1018.jpg,Retinex (SSR),- …' Ts戛 '于`了】,1.0,False
+grab1018.jpg,CLAHE + Unsharp (combined),` … 0,0.875,False
+grab1018.jpg,Richardson-Lucy,哪. ′   pi,1.0,False
+grab1018.jpg,Wiener + CLAHE (combined),= is Piste,1.0,False
+grab1018.jpg,Wiener + Median (combined),,1.0,False
+grab1018.jpg,sharp reference,吊 赔 A,1.0,False
+grab10220.jpg,blur (input),SS,0.8571428571428571,False
+grab10220.jpg,Histogram Equalization,! > ~~,1.0,False
+grab10220.jpg,CLAHE,SS,0.8571428571428571,False
+grab10220.jpg,Gamma Correction,SS,0.8571428571428571,False
+grab10220.jpg,Unsharp Masking,E 一,0.8571428571428571,False
+grab10220.jpg,Gaussian Filtering,SS,0.8571428571428571,False
+grab10220.jpg,Median Filtering,=,1.0,False
+grab10220.jpg,Wiener Filtering,"窗′膏二'1-二""′ ′′ ′ ′′ ‖",1.0,False
+grab10220.jpg,Wiener Filtering (adaptive PSF),_I,1.0,False
+grab10220.jpg,Retinex (SSR),,1.0,False
+grab10220.jpg,CLAHE + Unsharp (combined),[ 奂 二,1.0,False
+grab10220.jpg,Richardson-Lucy,醌'′.′' ′ — a,1.0,False
+grab10220.jpg,Wiener + CLAHE (combined),懂 二  二言 \ = 7,0.8571428571428571,False
+grab10220.jpg,Wiener + Median (combined),紊″ — ssi,0.8571428571428571,False
+grab10220.jpg,sharp reference,E 75T1,0.7142857142857143,False
+grab10248.jpg,blur (input),[___,1.0,False
+grab10248.jpg,Histogram Equalization,mi,1.0,False
+grab10248.jpg,CLAHE,Sth,0.8571428571428571,False
+grab10248.jpg,Gamma Correction,|,1.0,False
+grab10248.jpg,Unsharp Masking,二- . | |,1.0,False
+grab10248.jpg,Gaussian Filtering,[__,1.0,False
+grab10248.jpg,Median Filtering,[__,1.0,False
+grab10248.jpg,Wiener Filtering,,1.0,False
+grab10248.jpg,Wiener Filtering (adaptive PSF),'二 ies |,0.8571428571428571,False
+grab10248.jpg,Retinex (SSR),玖 ( 河 河,1.0,False
+grab10248.jpg,CLAHE + Unsharp (combined),」′ | c w be,1.0,False
+grab10248.jpg,Richardson-Lucy,,1.0,False
+grab10248.jpg,Wiener + CLAHE (combined),i 仁,1.0,False
+grab10248.jpg,Wiener + Median (combined),,1.0,False
+grab10248.jpg,sharp reference,aE yi,0.8571428571428571,False
+grab1028.jpg,blur (input),i b 吴 * : Nl,1.0,False
+grab1028.jpg,Histogram Equalization,- 嚎 张 厂,1.0,False
+grab1028.jpg,CLAHE,RIT,1.0,False
+grab1028.jpg,Gamma Correction,he,1.0,False
+grab1028.jpg,Unsharp Masking,: | th ; D g a,1.0,False
+grab1028.jpg,Gaussian Filtering,i E oo ( |,1.0,False
+grab1028.jpg,Median Filtering,i E w E | i,1.0,False
+grab1028.jpg,Wiener Filtering,t a K : “ 皋模】,1.0,False
+grab1028.jpg,Wiener Filtering (adaptive PSF),| Y | ' ) 了  ^ }i,1.0,False
+grab1028.jpg,Retinex (SSR),NS,1.0,False
+grab1028.jpg,CLAHE + Unsharp (combined),NRT,1.0,False
+grab1028.jpg,Richardson-Lucy,『 `n`.`-` “ > `一蓦乾 二『亡亭三. * 皇-薯丨,1.5714285714285714,False
+grab1028.jpg,Wiener + CLAHE (combined),i 履 '′ 鳙 ( '. ′ 戛 龟“亡/互′亡亡` |,1.2857142857142858,False
+grab1028.jpg,Wiener + Median (combined),"i _""""′ . & ry 1 |",1.0,False
+grab1028.jpg,sharp reference,孔 32677,0.2857142857142857,False
+grab10365.jpg,blur (input),,1.0,False
+grab10365.jpg,Histogram Equalization,,1.0,False
+grab10365.jpg,CLAHE,,1.0,False
+grab10365.jpg,Gamma Correction,mw,1.0,False
+grab10365.jpg,Unsharp Masking,= r Le i r,0.8571428571428571,False
+grab10365.jpg,Gaussian Filtering,,1.0,False
+grab10365.jpg,Median Filtering,= ; 5 [,1.0,False
+grab10365.jpg,Wiener Filtering,3 ' i r,1.0,False
+grab10365.jpg,Wiener Filtering (adaptive PSF),a l 铁 i | 一 `亡亡′亡…'卓 |,1.2857142857142858,False
+grab10365.jpg,Retinex (SSR),= . = s “ ___-二'亏j,0.8571428571428571,False
+grab10365.jpg,CLAHE + Unsharp (combined),′ '_ 4 in E,1.0,False
+grab10365.jpg,Richardson-Lucy,"j = j , | 4 余 |",1.0,False
+grab10365.jpg,Wiener + CLAHE (combined),= | t,1.0,False
+grab10365.jpg,Wiener + Median (combined),j . = “ae 4 2 t,1.0,False
+grab10365.jpg,sharp reference,耕 书 111,0.8571428571428571,False
+grab1039.jpg,blur (input),」,1.0,False
+grab1039.jpg,Histogram Equalization,′ ' - 青- 心 麝l,1.0,False
+grab1039.jpg,CLAHE,,1.0,False
+grab1039.jpg,Gamma Correction,堇 _ | f fr |,1.0,False
+grab1039.jpg,Unsharp Masking,": ' ^ 薯r 具""臂 |",1.0,False
+grab1039.jpg,Gaussian Filtering,正 > * & -,1.0,False
+grab1039.jpg,Median Filtering,-二..`!_ ae — a,1.0,False
+grab1039.jpg,Wiener Filtering,7 E- . 诊 | I “ ~ l壹,0.8571428571428571,False
+grab1039.jpg,Wiener Filtering (adaptive PSF),| = : ;Y | aa,1.0,False
+grab1039.jpg,Retinex (SSR),,1.0,False
+grab1039.jpg,CLAHE + Unsharp (combined),鳙 = _,1.0,False
+grab1039.jpg,Richardson-Lucy,^ ' ERE é = e 4,0.8571428571428571,False
+grab1039.jpg,Wiener + CLAHE (combined),` 赚 =e,0.8571428571428571,False
+grab1039.jpg,Wiener + Median (combined),ER “ rr,0.8571428571428571,False
+grab1039.jpg,sharp reference,祈 84871,0.5714285714285714,False
+grab10409.jpg,blur (input),,1.0,False
+grab10409.jpg,Histogram Equalization,,1.0,False
+grab10409.jpg,CLAHE,_叁 =: g ′.,1.0,False
+grab10409.jpg,Gamma Correction,,1.0,False
+grab10409.jpg,Unsharp Masking,8 | eer wy ao,1.1428571428571428,False
+grab10409.jpg,Gaussian Filtering,,1.0,False
+grab10409.jpg,Median Filtering,,1.0,False
+grab10409.jpg,Wiener Filtering,i | 3 ‘ i 1 ` |,1.0,False
+grab10409.jpg,Wiener Filtering (adaptive PSF),艳驴午销 真 W in 二 '.,1.2857142857142858,False
+grab10409.jpg,Retinex (SSR),[,1.0,False
+grab10409.jpg,CLAHE + Unsharp (combined),aa i,1.0,False
+grab10409.jpg,Richardson-Lucy,'^ 3 i : ee 惧 .,1.0,False
+grab10409.jpg,Wiener + CLAHE (combined),二 二 r a is r,1.0,False
+grab10409.jpg,Wiener + Median (combined),IIl 」二′| I l i “ |,1.0,False
+grab10409.jpg,sharp reference,' 737,0.5714285714285714,False
+grab10419.jpg,blur (input),,1.0,False
+grab10419.jpg,Histogram Equalization,,1.0,False
+grab10419.jpg,CLAHE,aS,1.0,False
+grab10419.jpg,Gamma Correction,l. — 1,0.8571428571428571,False
+grab10419.jpg,Unsharp Masking,鳙. `二 _ 二 | 7 “e .,1.0,False
+grab10419.jpg,Gaussian Filtering,,1.0,False
+grab10419.jpg,Median Filtering,RR,1.0,False
+grab10419.jpg,Wiener Filtering,"""| | y ′蔼毫鏖 “ . 亡'鬣' a ;",1.0,False
+grab10419.jpg,Wiener Filtering (adaptive PSF),3 ti i ‘ x,1.0,False
+grab10419.jpg,Retinex (SSR),ss,1.0,False
+grab10419.jpg,CLAHE + Unsharp (combined),′ )鳙 壹-腻 36 。,0.8571428571428571,False
+grab10419.jpg,Richardson-Lucy,| | : ¢ BY \ | \ E ′ 5 '′`′ |,1.0,False
+grab10419.jpg,Wiener + CLAHE (combined),】 二土」二二,1.0,False
+grab10419.jpg,Wiener + Median (combined),二 4 7 \ :,1.0,False
+grab10419.jpg,sharp reference,,1.0,False
+grab10448.jpg,blur (input),,1.0,False
+grab10448.jpg,Histogram Equalization,丨 l | E. = F I . » . 一 ′,1.0,False
+grab10448.jpg,CLAHE,,1.0,False
+grab10448.jpg,Gamma Correction,,1.0,False
+grab10448.jpg,Unsharp Masking,东 ， | 【 ` ′ qt,1.0,False
+grab10448.jpg,Gaussian Filtering,最 - _ l = : | | |,1.0,False
+grab10448.jpg,Median Filtering,,1.0,False
+grab10448.jpg,Wiener Filtering,j E. 『 pa,0.8571428571428571,False
+grab10448.jpg,Wiener Filtering (adaptive PSF),j ′` 菖 :亘`,0.8571428571428571,False
+grab10448.jpg,Retinex (SSR),Es,0.8571428571428571,False
+grab10448.jpg,CLAHE + Unsharp (combined),= _,1.0,False
+grab10448.jpg,Richardson-Lucy,| | | “ r ‘ | ; =,1.0,False
+grab10448.jpg,Wiener + CLAHE (combined),Ee,0.8571428571428571,False
+grab10448.jpg,Wiener + Median (combined),' = ) _ ; 【,1.0,False
+grab10448.jpg,sharp reference,学 4 | a Pl iu 0,1.0,False
+grab10510.jpg,blur (input),,1.0,False
+grab10510.jpg,Histogram Equalization,|,1.0,False
+grab10510.jpg,CLAHE,j = = p * },0.8571428571428571,False
+grab10510.jpg,Gamma Correction,,1.0,False
+grab10510.jpg,Unsharp Masking,= = 一 ′ 乡 '_ 1 =,1.0,False
+grab10510.jpg,Gaussian Filtering,,1.0,False
+grab10510.jpg,Median Filtering,,1.0,False
+grab10510.jpg,Wiener Filtering,壹 、 ′…]′ 」,1.0,False
+grab10510.jpg,Wiener Filtering (adaptive PSF),4 f 行 | a 1 `,1.0,False
+grab10510.jpg,Retinex (SSR),直窖 = ; : =,1.0,False
+grab10510.jpg,CLAHE + Unsharp (combined),吾 = | e 2 },0.8571428571428571,False
+grab10510.jpg,Richardson-Lucy,= | i . !,1.0,False
+grab10510.jpg,Wiener + CLAHE (combined),垦_″tw,1.0,False
+grab10510.jpg,Wiener + Median (combined),ae,0.8571428571428571,False
+grab10510.jpg,sharp reference,"""戛-_._ 【 口 4 —",1.0,False
+grab10560.jpg,blur (input),. iE | | f : - ;,1.0,False
+grab10560.jpg,Histogram Equalization,,1.0,False
+grab10560.jpg,CLAHE,"i三 ah, ui 4 : :",1.0,False
+grab10560.jpg,Gamma Correction,a si . |,1.0,False
+grab10560.jpg,Unsharp Masking,| ′ 馨 矗-鼻弊二 1 |,1.0,False
+grab10560.jpg,Gaussian Filtering,. .丁-二寓 E 具 — : F,1.0,False
+grab10560.jpg,Median Filtering,,1.0,False
+grab10560.jpg,Wiener Filtering,,1.0,False
+grab10560.jpg,Wiener Filtering (adaptive PSF),| we es ;,1.0,False
+grab10560.jpg,Retinex (SSR),Modes,0.8571428571428571,False
+grab10560.jpg,CLAHE + Unsharp (combined),a ` ′一鳙」出壹 祟」,1.0,False
+grab10560.jpg,Richardson-Lucy,气 i i % re :,1.0,False
+grab10560.jpg,Wiener + CLAHE (combined),,1.0,False
+grab10560.jpg,Wiener + Median (combined),,1.0,False
+grab10560.jpg,sharp reference,,1.0,False
+grab106.jpg,blur (input),许 育 IP8,0.7142857142857143,False
+grab106.jpg,Histogram Equalization,,1.0,False
+grab106.jpg,CLAHE,玛 兰 if8,0.8571428571428571,False
+grab106.jpg,Gamma Correction,,1.0,False
+grab106.jpg,Unsharp Masking,讨 兰 IPe,0.8571428571428571,False
+grab106.jpg,Gaussian Filtering,许 扬 IPe,0.8571428571428571,False
+grab106.jpg,Median Filtering,玮 八 f8,0.8571428571428571,False
+grab106.jpg,Wiener Filtering,"鬟.′, |",1.0,False
+grab106.jpg,Wiener Filtering (adaptive PSF),,1.0,False
+grab106.jpg,Retinex (SSR),[ |,1.0,False
+grab106.jpg,CLAHE + Unsharp (combined),′藿^_.-.凰 z _鳙_` = s “,1.0,False
+grab106.jpg,Richardson-Lucy,祀 兰 P8,0.7142857142857143,False
+grab106.jpg,Wiener + CLAHE (combined),`二′` ′ a : i } : |,1.0,False
+grab106.jpg,Wiener + Median (combined),设 兰 IP8,0.7142857142857143,False
+grab106.jpg,sharp reference,E.J91P8,0.2857142857142857,False
+grab10626.jpg,blur (input),一 20,1.0,False
+grab10626.jpg,Histogram Equalization,一 3,1.0,False
+grab10626.jpg,CLAHE,a,1.0,False
+grab10626.jpg,Gamma Correction,=a,1.0,False
+grab10626.jpg,Unsharp Masking,,1.0,False
+grab10626.jpg,Gaussian Filtering,一 3,1.0,False
+grab10626.jpg,Median Filtering,=,1.0,False
+grab10626.jpg,Wiener Filtering,3 ll,1.0,False
+grab10626.jpg,Wiener Filtering (adaptive PSF),i eal,0.8571428571428571,False
+grab10626.jpg,Retinex (SSR),访 3 吊,1.0,False
+grab10626.jpg,CLAHE + Unsharp (combined),sR,1.0,False
+grab10626.jpg,Richardson-Lucy,示 3,1.0,False
+grab10626.jpg,Wiener + CLAHE (combined),',1.0,False
+grab10626.jpg,Wiener + Median (combined),′ al,1.0,False
+grab10626.jpg,sharp reference,1 F ; s | 二.. |,1.0,False
+grab10629.jpg,blur (input),,1.0,False
+grab10629.jpg,Histogram Equalization,> = fuk 一 - 嘉 -,1.0,False
+grab10629.jpg,CLAHE,n 心 佳 工 =,1.0,False
+grab10629.jpg,Gamma Correction,,1.0,False
+grab10629.jpg,Unsharp Masking,坤一 a - = = ;,1.0,False
+grab10629.jpg,Gaussian Filtering,,1.0,False
+grab10629.jpg,Median Filtering,a,1.0,False
+grab10629.jpg,Wiener Filtering,J = : = =,1.0,False
+grab10629.jpg,Wiener Filtering (adaptive PSF),Saks | |,1.0,False
+grab10629.jpg,Retinex (SSR),E,0.8571428571428571,False
+grab10629.jpg,CLAHE + Unsharp (combined),= =e 3 =,0.8571428571428571,False
+grab10629.jpg,Richardson-Lucy,,1.0,False
+grab10629.jpg,Wiener + CLAHE (combined),量 oe 5 = ′,0.8571428571428571,False
+grab10629.jpg,Wiener + Median (combined),| = ae,0.8571428571428571,False
+grab10629.jpg,sharp reference,| | ' . V6 | . `“i,0.7142857142857143,False
+grab1076.jpg,blur (input),一,1.0,False
+grab1076.jpg,Histogram Equalization,,1.0,False
+grab1076.jpg,CLAHE,R,1.0,False
+grab1076.jpg,Gamma Correction,卵 e ~,0.8571428571428571,False
+grab1076.jpg,Unsharp Masking,卵 e,0.8571428571428571,False
+grab1076.jpg,Gaussian Filtering,一,1.0,False
+grab1076.jpg,Median Filtering,一,1.0,False
+grab1076.jpg,Wiener Filtering,e 0,0.7142857142857143,False
+grab1076.jpg,Wiener Filtering (adaptive PSF),I,1.0,False
+grab1076.jpg,Retinex (SSR),| 2 = -. >. rs F,1.0,False
+grab1076.jpg,CLAHE + Unsharp (combined),3,1.0,False
+grab1076.jpg,Richardson-Lucy,[,1.0,False
+grab1076.jpg,Wiener + CLAHE (combined),| - 柳,1.0,False
+grab1076.jpg,Wiener + Median (combined),余,1.0,False
+grab1076.jpg,sharp reference,.,1.0,False
+grab1080.jpg,blur (input),。 .,1.0,False
+grab1080.jpg,Histogram Equalization,国 ′ . ′,1.0,False
+grab1080.jpg,CLAHE,,1.0,False
+grab1080.jpg,Gamma Correction,,1.0,False
+grab1080.jpg,Unsharp Masking,菖曼…'叶 | 3 = | st 3 |,1.0,False
+grab1080.jpg,Gaussian Filtering,国 H,1.0,False
+grab1080.jpg,Median Filtering,。,1.0,False
+grab1080.jpg,Wiener Filtering,'薯′鳙F′′ 呼 . `_,1.0,False
+grab1080.jpg,Wiener Filtering (adaptive PSF),"= | ′ ‖ ‖‖_ ‖l , . | 雇 |",1.0,False
+grab1080.jpg,Retinex (SSR),4 |,1.0,False
+grab1080.jpg,CLAHE + Unsharp (combined),慎 【嘈一 ' 3,1.0,False
+grab1080.jpg,Richardson-Lucy,口 … ' _ _‖ _,1.0,False
+grab1080.jpg,Wiener + CLAHE (combined),r= t ~ : |,1.0,False
+grab1080.jpg,Wiener + Median (combined),e . 1,0.7142857142857143,False
+grab1080.jpg,sharp reference,ESI 26K,0.5714285714285714,False
+grab1095.jpg,blur (input),,1.0,False
+grab1095.jpg,Histogram Equalization,,1.0,False
+grab1095.jpg,CLAHE,ie 口,1.0,False
+grab1095.jpg,Gamma Correction,ne: as Te,1.0,False
+grab1095.jpg,Unsharp Masking,=,1.0,False
+grab1095.jpg,Gaussian Filtering,,1.0,False
+grab1095.jpg,Median Filtering,,1.0,False
+grab1095.jpg,Wiener Filtering,=a,1.0,False
+grab1095.jpg,Wiener Filtering (adaptive PSF),,1.0,False
+grab1095.jpg,Retinex (SSR),k af Meade,1.1428571428571428,False
+grab1095.jpg,CLAHE + Unsharp (combined),,1.0,False
+grab1095.jpg,Richardson-Lucy,es: dis TI,1.0,False
+grab1095.jpg,Wiener + CLAHE (combined),"a ""(",1.0,False
+grab1095.jpg,Wiener + Median (combined),_ _,1.0,False
+grab1095.jpg,sharp reference,H J8670,0.14285714285714285,False
+grab1210.jpg,blur (input),tT,1.0,False
+grab1210.jpg,Histogram Equalization,命 明 文,1.0,False
+grab1210.jpg,CLAHE,FIT,1.0,False
+grab1210.jpg,Gamma Correction,日 张 tt.,1.0,False
+grab1210.jpg,Unsharp Masking,* .暮 1 rj ′ 朦 .纂i」青 3,0.875,False
+grab1210.jpg,Gaussian Filtering,史 相 人,1.0,False
+grab1210.jpg,Median Filtering,FST.,1.0,False
+grab1210.jpg,Wiener Filtering,fyi. 不,1.0,False
+grab1210.jpg,Wiener Filtering (adaptive PSF),Fett,0.875,False
+grab1210.jpg,Retinex (SSR),fgaeae,1.0,False
+grab1210.jpg,CLAHE + Unsharp (combined),FIT,1.0,False
+grab1210.jpg,Richardson-Lucy,… ^ | | ( 招 目 镰 a ‘ .,1.0,False
+grab1210.jpg,Wiener + CLAHE (combined),糊佩麸簧 I 1 se: ¥.,1.0,False
+grab1210.jpg,Wiener + Median (combined),; : \ `.',1.0,False
+grab1210.jpg,sharp reference,gM ai eR,1.0,False
+grab1434.jpg,blur (input),,1.0,False
+grab1434.jpg,Histogram Equalization,=,1.0,False
+grab1434.jpg,CLAHE,,1.0,False
+grab1434.jpg,Gamma Correction,,1.0,False
+grab1434.jpg,Unsharp Masking,"| a ,.. "" s 国 河 沥 一 j",1.0,False
+grab1434.jpg,Gaussian Filtering,,1.0,False
+grab1434.jpg,Median Filtering,,1.0,False
+grab1434.jpg,Wiener Filtering,| alts -,0.875,False
+grab1434.jpg,Wiener Filtering (adaptive PSF),庄 ror 4,1.0,False
+grab1434.jpg,Retinex (SSR),玖 =,1.0,False
+grab1434.jpg,CLAHE + Unsharp (combined),厦戛 cad,1.0,False
+grab1434.jpg,Richardson-Lucy,| 国 l 【~_.′~ g . 5 i,1.0,False
+grab1434.jpg,Wiener + CLAHE (combined),"丨亡 i, ‘tea 伟 j",1.0,False
+grab1434.jpg,Wiener + Median (combined),,1.0,False
+grab1434.jpg,sharp reference,i eat,0.75,False
+grab1465.jpg,blur (input),=m,1.0,False
+grab1465.jpg,Histogram Equalization,E,0.8571428571428571,False
+grab1465.jpg,CLAHE,毡 L,0.8571428571428571,False
+grab1465.jpg,Gamma Correction,曰,1.0,False
+grab1465.jpg,Unsharp Masking,圣 L,0.8571428571428571,False
+grab1465.jpg,Gaussian Filtering,菖亘,1.0,False
+grab1465.jpg,Median Filtering,=m,1.0,False
+grab1465.jpg,Wiener Filtering,"【亘-..""_ Li r",0.8571428571428571,False
+grab1465.jpg,Wiener Filtering (adaptive PSF),耆….…臭 im |,1.0,False
+grab1465.jpg,Retinex (SSR),鱼_. ______乌,1.0,False
+grab1465.jpg,CLAHE + Unsharp (combined),,1.0,False
+grab1465.jpg,Richardson-Lucy,| ee,0.8571428571428571,False
+grab1465.jpg,Wiener + CLAHE (combined),亘 | a Ls E,0.8571428571428571,False
+grab1465.jpg,Wiener + Median (combined),国,1.0,False
+grab1465.jpg,sharp reference,附 L,0.8571428571428571,False
+grab1505.jpg,blur (input),=a,1.0,False
+grab1505.jpg,Histogram Equalization,止 2 挂 1,0.8571428571428571,False
+grab1505.jpg,CLAHE,,1.0,False
+grab1505.jpg,Gamma Correction,止 2 挂,0.8571428571428571,False
+grab1505.jpg,Unsharp Masking,,1.0,False
+grab1505.jpg,Gaussian Filtering,<a,1.0,False
+grab1505.jpg,Median Filtering,止 2 挂 1,0.8571428571428571,False
+grab1505.jpg,Wiener Filtering,-,1.0,False
+grab1505.jpg,Wiener Filtering (adaptive PSF),,1.0,False
+grab1505.jpg,Retinex (SSR),奶 2,0.8571428571428571,False
+grab1505.jpg,CLAHE + Unsharp (combined),,1.0,False
+grab1505.jpg,Richardson-Lucy,eau,0.8571428571428571,False
+grab1505.jpg,Wiener + CLAHE (combined),,1.0,False
+grab1505.jpg,Wiener + Median (combined),ea,0.8571428571428571,False
+grab1505.jpg,sharp reference,祈 220L0,0.5714285714285714,False
+grab1708.jpg,blur (input),-~ - ' .,1.0,False
+grab1708.jpg,Histogram Equalization,,1.0,False
+grab1708.jpg,CLAHE,",亡”-『静_户_ I",1.0,False
+grab1708.jpg,Gamma Correction,,1.0,False
+grab1708.jpg,Unsharp Masking,幔 = = [,1.0,False
+grab1708.jpg,Gaussian Filtering,)~ 、,1.0,False
+grab1708.jpg,Median Filtering,)~,1.0,False
+grab1708.jpg,Wiener Filtering,: “um ; | |,1.0,False
+grab1708.jpg,Wiener Filtering (adaptive PSF),二,1.0,False
+grab1708.jpg,Retinex (SSR),,1.0,False
+grab1708.jpg,CLAHE + Unsharp (combined),,1.0,False
+grab1708.jpg,Richardson-Lucy,HAR 1,1.0,False
+grab1708.jpg,Wiener + CLAHE (combined),l,0.8571428571428571,False
+grab1708.jpg,Wiener + Median (combined),、 “um,1.0,False
+grab1708.jpg,sharp reference,视 L8030,0.42857142857142855,False
+grab1756.jpg,blur (input),节 M,1.0,False
+grab1756.jpg,Histogram Equalization,节 刹,1.0,False
+grab1756.jpg,CLAHE,SIS,1.0,False
+grab1756.jpg,Gamma Correction,= S,1.0,False
+grab1756.jpg,Unsharp Masking,麓 切 志,1.0,False
+grab1756.jpg,Gaussian Filtering,节 M,1.0,False
+grab1756.jpg,Median Filtering,节 M,1.0,False
+grab1756.jpg,Wiener Filtering,: - 〉 亘 . 颢 1 二二 青,1.0,False
+grab1756.jpg,Wiener Filtering (adaptive PSF),,1.0,False
+grab1756.jpg,Retinex (SSR),RUS,1.0,False
+grab1756.jpg,CLAHE + Unsharp (combined),,1.0,False
+grab1756.jpg,Richardson-Lucy,"【"" 塞 M 5",0.8571428571428571,False
+grab1756.jpg,Wiener + CLAHE (combined),芸 203,0.5714285714285714,False
+grab1756.jpg,Wiener + Median (combined),,1.0,False
+grab1756.jpg,sharp reference,3E-24035,0.2857142857142857,False
+grab1949.jpg,blur (input),[___「,1.0,False
+grab1949.jpg,Histogram Equalization,ean ~,0.8571428571428571,False
+grab1949.jpg,CLAHE,z= Sie.,1.0,False
+grab1949.jpg,Gamma Correction,| . ` = ~,1.0,False
+grab1949.jpg,Unsharp Masking,. 8 E 一,0.8571428571428571,False
+grab1949.jpg,Gaussian Filtering,[__「,1.0,False
+grab1949.jpg,Median Filtering,[__「,1.0,False
+grab1949.jpg,Wiener Filtering,,1.0,False
+grab1949.jpg,Wiener Filtering (adaptive PSF),,1.0,False
+grab1949.jpg,Retinex (SSR),Sk r,1.0,False
+grab1949.jpg,CLAHE + Unsharp (combined),= Saw.,1.0,False
+grab1949.jpg,Richardson-Lucy,I _ | g 巳,1.0,False
+grab1949.jpg,Wiener + CLAHE (combined),Saw,1.0,False
+grab1949.jpg,Wiener + Median (combined),[,1.0,False
+grab1949.jpg,sharp reference,佳 E 飞 3307,0.5714285714285714,False
+grab1979.jpg,blur (input),,1.0,False
+grab1979.jpg,Histogram Equalization,,1.0,False
+grab1979.jpg,CLAHE,ew,1.0,False
+grab1979.jpg,Gamma Correction,,1.0,False
+grab1979.jpg,Unsharp Masking,r鳍 矗' ' a,1.0,False
+grab1979.jpg,Gaussian Filtering,,1.0,False
+grab1979.jpg,Median Filtering,,1.0,False
+grab1979.jpg,Wiener Filtering,Re 3 . f | Tech 5 : i,1.4285714285714286,False
+grab1979.jpg,Wiener Filtering (adaptive PSF),RETR | Teh |,1.0,False
+grab1979.jpg,Retinex (SSR),兵,1.0,False
+grab1979.jpg,CLAHE + Unsharp (combined),重亡搅 皂 晕,1.0,False
+grab1979.jpg,Richardson-Lucy,' Ee s a b why YY -,1.4285714285714286,False
+grab1979.jpg,Wiener + CLAHE (combined),® I : | | Hi,1.0,False
+grab1979.jpg,Wiener + Median (combined),i e The :,1.0,False
+grab1979.jpg,sharp reference,300626),0.42857142857142855,False
+grab2065.jpg,blur (input),ay,1.0,False
+grab2065.jpg,Histogram Equalization,,1.0,False
+grab2065.jpg,CLAHE,,1.0,False
+grab2065.jpg,Gamma Correction,ay,1.0,False
+grab2065.jpg,Unsharp Masking,,1.0,False
+grab2065.jpg,Gaussian Filtering,be did,0.75,False
+grab2065.jpg,Median Filtering,3,0.875,False
+grab2065.jpg,Wiener Filtering,,1.0,False
+grab2065.jpg,Wiener Filtering (adaptive PSF),,1.0,False
+grab2065.jpg,Retinex (SSR),,1.0,False
+grab2065.jpg,CLAHE + Unsharp (combined),,1.0,False
+grab2065.jpg,Richardson-Lucy,Sy,1.0,False
+grab2065.jpg,Wiener + CLAHE (combined),,1.0,False
+grab2065.jpg,Wiener + Median (combined),Fy,1.0,False
+grab2065.jpg,sharp reference,E 013 4 儿,0.75,False
+grab2118.jpg,blur (input),品 反 乱,1.0,False
+grab2118.jpg,Histogram Equalization,品 友 乳,1.0,False
+grab2118.jpg,CLAHE,宏 友 乳,1.0,False
+grab2118.jpg,Gamma Correction,品 反 爱,1.0,False
+grab2118.jpg,Unsharp Masking,哀 反 丞,1.0,False
+grab2118.jpg,Gaussian Filtering,品 反 爱,1.0,False
+grab2118.jpg,Median Filtering,品 反 爱,1.0,False
+grab2118.jpg,Wiener Filtering,品 双 学,1.0,False
+grab2118.jpg,Wiener Filtering (adaptive PSF),,1.0,False
+grab2118.jpg,Retinex (SSR),E2 邑,0.7142857142857143,False
+grab2118.jpg,CLAHE + Unsharp (combined),乐 友 乳,1.0,False
+grab2118.jpg,Richardson-Lucy,,1.0,False
+grab2118.jpg,Wiener + CLAHE (combined),宏 反 奚,1.0,False
+grab2118.jpg,Wiener + Median (combined),,1.0,False
+grab2118.jpg,sharp reference,张 25L3,0.42857142857142855,False
+grab2335.jpg,blur (input),eu,0.8571428571428571,False
+grab2335.jpg,Histogram Equalization,eu,0.8571428571428571,False
+grab2335.jpg,CLAHE,,1.0,False
+grab2335.jpg,Gamma Correction,,1.0,False
+grab2335.jpg,Unsharp Masking,eru,0.8571428571428571,False
+grab2335.jpg,Gaussian Filtering,eu,0.8571428571428571,False
+grab2335.jpg,Median Filtering,eu,0.8571428571428571,False
+grab2335.jpg,Wiener Filtering,,1.0,False
+grab2335.jpg,Wiener Filtering (adaptive PSF),Ea mu,0.8571428571428571,False
+grab2335.jpg,Retinex (SSR),i ` “ : 目 .. I,1.0,False
+grab2335.jpg,CLAHE + Unsharp (combined),,1.0,False
+grab2335.jpg,Richardson-Lucy,Pe m1,0.8571428571428571,False
+grab2335.jpg,Wiener + CLAHE (combined),士 不 7,0.8571428571428571,False
+grab2335.jpg,Wiener + Median (combined),,1.0,False
+grab2335.jpg,sharp reference,8E977L0,0.2857142857142857,False
+grab2387.jpg,blur (input),,1.0,False
+grab2387.jpg,Histogram Equalization,-,1.0,False
+grab2387.jpg,CLAHE,〖 吴 s ag -,1.0,False
+grab2387.jpg,Gamma Correction,毛 - 珑 0,0.8571428571428571,False
+grab2387.jpg,Unsharp Masking,==,1.0,False
+grab2387.jpg,Gaussian Filtering,,1.0,False
+grab2387.jpg,Median Filtering,,1.0,False
+grab2387.jpg,Wiener Filtering,"' 6 . 喜 ! II, .. | & '.'】 l",1.0,False
+grab2387.jpg,Wiener Filtering (adaptive PSF),"兽 : “ "" 心",1.0,False
+grab2387.jpg,Retinex (SSR),,1.0,False
+grab2387.jpg,CLAHE + Unsharp (combined),沥 ′ I 「〉 d !,1.0,False
+grab2387.jpg,Richardson-Lucy,s |,1.0,False
+grab2387.jpg,Wiener + CLAHE (combined),'. . x . x can1 〇 二,1.0,False
+grab2387.jpg,Wiener + Median (combined),£m,1.0,False
+grab2387.jpg,sharp reference,租 L8H01,0.2857142857142857,False
+grab2540.jpg,blur (input),® |,1.0,False
+grab2540.jpg,Histogram Equalization,RULED!,0.7142857142857143,False
+grab2540.jpg,CLAHE,NLD!,0.8571428571428571,False
+grab2540.jpg,Gamma Correction,- b _'壤二-I,1.0,False
+grab2540.jpg,Unsharp Masking,RU 【 . ′,0.8571428571428571,False
+grab2540.jpg,Gaussian Filtering,"i , |",1.0,False
+grab2540.jpg,Median Filtering,-一 | |,1.0,False
+grab2540.jpg,Wiener Filtering,x } ; .,1.0,False
+grab2540.jpg,Wiener Filtering (adaptive PSF),| “i 3 | .,0.8571428571428571,False
+grab2540.jpg,Retinex (SSR),| 一 | --1__′ 丨,1.0,False
+grab2540.jpg,CLAHE + Unsharp (combined),,1.0,False
+grab2540.jpg,Richardson-Lucy,i \ s 4,1.0,False
+grab2540.jpg,Wiener + CLAHE (combined),x 3 4,0.8571428571428571,False
+grab2540.jpg,Wiener + Median (combined),"午)'l"" y | I",0.8571428571428571,False
+grab2540.jpg,sharp reference,曰,1.0,False
+grab2633.jpg,blur (input),ema,0.8571428571428571,False
+grab2633.jpg,Histogram Equalization,钎 加 河 9,0.8571428571428571,False
+grab2633.jpg,CLAHE,讨 加 冼 9,0.8571428571428571,False
+grab2633.jpg,Gamma Correction,: 一 ′ 一 、,1.0,False
+grab2633.jpg,Unsharp Masking,钗 加 冯 9,0.8571428571428571,False
+grab2633.jpg,Gaussian Filtering,ema,0.8571428571428571,False
+grab2633.jpg,Median Filtering,ema,0.8571428571428571,False
+grab2633.jpg,Wiener Filtering,钗 加 冰 9,0.8571428571428571,False
+grab2633.jpg,Wiener Filtering (adaptive PSF),钗 加 冰 9,0.8571428571428571,False
+grab2633.jpg,Retinex (SSR),EE,0.8571428571428571,False
+grab2633.jpg,CLAHE + Unsharp (combined),AI,1.0,False
+grab2633.jpg,Richardson-Lucy,ema,0.8571428571428571,False
+grab2633.jpg,Wiener + CLAHE (combined),aay,1.0,False
+grab2633.jpg,Wiener + Median (combined),钗 加 劣 9,0.8571428571428571,False
+grab2633.jpg,sharp reference,GE-202K9),0.2857142857142857,False
+grab2636.jpg,blur (input),am:,0.8571428571428571,False
+grab2636.jpg,Histogram Equalization,毛 28k:,1.0,False
+grab2636.jpg,CLAHE,,1.0,False
+grab2636.jpg,Gamma Correction,不 张 >-,1.0,False
+grab2636.jpg,Unsharp Masking,= | ; ; _ l !工,1.0,False
+grab2636.jpg,Gaussian Filtering,am,0.8571428571428571,False
+grab2636.jpg,Median Filtering,[am,0.8571428571428571,False
+grab2636.jpg,Wiener Filtering,篇 2 P ~,0.8571428571428571,False
+grab2636.jpg,Wiener Filtering (adaptive PSF),= a Mite> ` . ′,0.8571428571428571,False
+grab2636.jpg,Retinex (SSR),"| "" | |",1.0,False
+grab2636.jpg,CLAHE + Unsharp (combined),斓 aE `,1.0,False
+grab2636.jpg,Richardson-Lucy,i : rr | |,1.0,False
+grab2636.jpg,Wiener + CLAHE (combined),彗I】I `i 蛳 ′~ 柳 | ! 2 ;,1.0,False
+grab2636.jpg,Wiener + Median (combined),=:,1.0,False
+grab2636.jpg,sharp reference,狂 PMH065,0.42857142857142855,False
+grab2667.jpg,blur (input),=,1.0,False
+grab2667.jpg,Histogram Equalization,| '_ 沥 大,1.0,False
+grab2667.jpg,CLAHE,l二__亡_~',1.0,False
+grab2667.jpg,Gamma Correction,悼__,1.0,False
+grab2667.jpg,Unsharp Masking,“ tea,0.8571428571428571,False
+grab2667.jpg,Gaussian Filtering,>,1.0,False
+grab2667.jpg,Median Filtering,>,1.0,False
+grab2667.jpg,Wiener Filtering,阮 些 7 颊,1.0,False
+grab2667.jpg,Wiener Filtering (adaptive PSF),| “a?,1.0,False
+grab2667.jpg,Retinex (SSR),iS,0.8571428571428571,False
+grab2667.jpg,CLAHE + Unsharp (combined),B,1.0,False
+grab2667.jpg,Richardson-Lucy,5,1.0,False
+grab2667.jpg,Wiener + CLAHE (combined),`′ 口 唧 |,1.0,False
+grab2667.jpg,Wiener + Median (combined),- 些 7,1.0,False
+grab2667.jpg,sharp reference,E25220,0.42857142857142855,False
+grab268.jpg,blur (input),Exe,0.8571428571428571,False
+grab268.jpg,Histogram Equalization,-,1.0,False
+grab268.jpg,CLAHE,,1.0,False
+grab268.jpg,Gamma Correction,毛 紫 万,1.0,False
+grab268.jpg,Unsharp Masking,,1.0,False
+grab268.jpg,Gaussian Filtering,毛 浩 一,1.0,False
+grab268.jpg,Median Filtering,Exe,0.8571428571428571,False
+grab268.jpg,Wiener Filtering,,1.0,False
+grab268.jpg,Wiener Filtering (adaptive PSF),,1.0,False
+grab268.jpg,Retinex (SSR),],1.0,False
+grab268.jpg,CLAHE + Unsharp (combined),,1.0,False
+grab268.jpg,Richardson-Lucy,毛 套 吧,1.0,False
+grab268.jpg,Wiener + CLAHE (combined),| 1 ) ai c =,1.0,False
+grab268.jpg,Wiener + Median (combined),毛 存 始,1.0,False
+grab268.jpg,sharp reference,厉 引 5,0.8571428571428571,False
+grab2688.jpg,blur (input),FE ees,0.7142857142857143,False
+grab2688.jpg,Histogram Equalization,_鳙>蠹,1.0,False
+grab2688.jpg,CLAHE,玮 18S8S8,0.5714285714285714,False
+grab2688.jpg,Gamma Correction,FESS,0.7142857142857143,False
+grab2688.jpg,Unsharp Masking,,1.0,False
+grab2688.jpg,Gaussian Filtering,FE ees,0.7142857142857143,False
+grab2688.jpg,Median Filtering,3E 18888,0.42857142857142855,False
+grab2688.jpg,Wiener Filtering,,1.0,False
+grab2688.jpg,Wiener Filtering (adaptive PSF),,1.0,False
+grab2688.jpg,Retinex (SSR),玖 1,0.8571428571428571,False
+grab2688.jpg,CLAHE + Unsharp (combined),x 18 国 nl,0.7142857142857143,False
+grab2688.jpg,Richardson-Lucy,,1.0,False
+grab2688.jpg,Wiener + CLAHE (combined),188 | . t,0.5714285714285714,False
+grab2688.jpg,Wiener + Median (combined),FE ees,0.7142857142857143,False
+grab2688.jpg,sharp reference,"$E""188SB",0.14285714285714285,False
+grab2693.jpg,blur (input),毛 沥 罪,1.0,False
+grab2693.jpg,Histogram Equalization,2 万,0.8571428571428571,False
+grab2693.jpg,CLAHE,大 浩智,1.0,False
+grab2693.jpg,Gamma Correction,毛 沥 嚎,1.0,False
+grab2693.jpg,Unsharp Masking,=,1.0,False
+grab2693.jpg,Gaussian Filtering,毛 沥罪,1.0,False
+grab2693.jpg,Median Filtering,′,1.0,False
+grab2693.jpg,Wiener Filtering,,1.0,False
+grab2693.jpg,Wiener Filtering (adaptive PSF),,1.0,False
+grab2693.jpg,Retinex (SSR),| —_ :,1.0,False
+grab2693.jpg,CLAHE + Unsharp (combined),E,0.8571428571428571,False
+grab2693.jpg,Richardson-Lucy,咤 _ kT,0.8571428571428571,False
+grab2693.jpg,Wiener + CLAHE (combined),定 > . 及,1.0,False
+grab2693.jpg,Wiener + Median (combined),"""= Se",0.8571428571428571,False
+grab2693.jpg,sharp reference,狄 张 砂,1.0,False
