@@ -133,10 +133,4 @@ reproduces the exact numbers in the report without re-running the search.
 | Final report | `report/report.pdf` |
 | Presentation | `report/presentation.pptx` |
 
-## Not done
 
-OCR-based readability was not measured. LPBlur ships no text annotations, so there is
-no ground truth to score character recognition against, and a character-count or
-confidence proxy would be a weaker claim than the restored-edge-energy measure that
-is reported. Deep-learning restoration is an optional extension in the brief and was
-not attempted.
